@@ -15,6 +15,7 @@
     "overrides": {
       "fast-xml-parser": ">=4.5.4",
       "glob": "^14.0.6",
+      "cross-spawn": "^7.1.0",
       "minimatch": ">=11.0.1",
       "rollup": ">=4.59.0",
       "flatted": ">=3.4.0",
