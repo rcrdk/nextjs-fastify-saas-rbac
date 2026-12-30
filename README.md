@@ -174,8 +174,8 @@ pnpm run db:studio
 
 | Description              | Owner | Member | Billing | Anonymous |
 | ------------------------ | ----- | ------ | ------- | --------- |
-| Update organization      | ✅    | ❌      | ❌      | ❌        |
-| Delete organization      | ✅    | ❌      | ❌      | ❌        |
+| Update organization      | 🟡    | ❌      | ❌      | ❌        |
+| Delete organization      | 🟡    | ❌      | ❌      | ❌        |
 | Invite a member          | ✅    | ❌      | ❌      | ❌        |
 | Revoke an invite         | ✅    | ❌      | ❌      | ❌        |
 | List members             | ✅    | ✅      | ✅      | ❌        |
@@ -194,7 +194,8 @@ pnpm run db:studio
 > 🟡 allowed with conditions
 
 **Conditions:**
-- Only owners are able to transfer organization ownership;
+- Only the organization owner is able to update it, delete it or transfer its ownership, other administrators are not;
+- The owner cannot be removed or have the role changed before transferring the ownership;
 - Only administrators and project authors are able update/delete a project;
 - Only auth users can update their preferences;
 - Members are able to leave a organization that they are in;

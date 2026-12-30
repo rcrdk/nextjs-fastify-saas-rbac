@@ -56,6 +56,10 @@ export async function transferOrganization(app: FastifyInstance) {
 					)
 				}
 
+				if (transferToUserId === organization.ownerId) {
+					throw new BadRequestError(errors.organizations.entity.ALREADY_OWNER)
+				}
+
 				const transferToMembership = await prisma.member.findUnique({
 					where: {
 						organizationId_userId: {

@@ -34,7 +34,7 @@ Public boilerplate for a multi-tenant SaaS with authentication and role-based ac
 - **Organization**: the tenant. Its slug identifies it in URLs and API routes.
 - **Membership**: links a user to an organization with one role.
 - **Role**: `ADMIN`, `MEMBER`, or `BILLING`. The README has the permission table.
-- **Owner**: the user in the organization's `ownerId`. Only the owner can update it or transfer its ownership.
+- **Owner**: the user in the organization's `ownerId`. Only the owner can update it, delete it, or transfer its ownership. The owner cannot be removed or change role before a transfer.
 
 ## Quality mode
 
