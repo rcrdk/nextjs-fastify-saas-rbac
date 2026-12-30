@@ -75,7 +75,7 @@ This project contains all the necessary boilerplate to setup a multi-tenant SaaS
 
 **Roles:** the owner (administrator) of organizations who is able manage all data and actions; The regular member who is able to manage their projects; And the billing member who is able to manage, of course, the billing data. You can see the full detailed table below with the authorizations.
 
-**Authentication:** consists into classic e-mail and password sign-in, also it includes the oAuth with third-party services from GitHub and Google. The traditional sign-up method requires an e-mail verification by a token valid for five minutes that is sent to the user inbox with instructions. The password recovery functionality works in a similar way of e-mail verification by a token sent to user e-mail.
+**Authentication:** consists into classic e-mail and password sign-in, also it includes the oAuth with third-party services from GitHub and Google. The traditional sign-up method requires an e-mail verification by a token valid for five minutes that is sent to the user inbox with instructions. The password recovery functionality works in a similar way of e-mail verification by a token sent to user e-mail. Password attempts and e-mails sent are limited by e-mail or by user, in windows of 15 minutes. The counters stay in the memory of the API, so use a shared store, such as Redis, if you run more than one instance.
 
 **Account settings:** the user is able to manage their account: (1) basic information including the avatar, name and e-mail (to effectly change the e-mail, a revalidation is required); (2) set a password in case of social sign-in or change an existing one; (3) Connect or disconnect third-party authentication providers; (4) Manage all organizations that they are in and there's a option to leave organization from that they doesn't owns; (5) Delete account along with all owned organizations.
 
@@ -146,7 +146,7 @@ pnpm i
 docker compose up -d # make sure you are running docker
 
 # apps/api
-pnpm run db:migrate # seeds will run along
+pnpm run db:migrate # seeds will run along, only in an empty database
 
 # root:
 pnpm run dev
@@ -160,6 +160,13 @@ pnpm run db:reset
 pnpm run db:studio
 ```
 
+Checks, from the root:
+```shell
+pnpm lint
+pnpm typecheck
+DATABASE_URL=postgresql://... pnpm test # needs a migrated database, use one made for tests
+```
+
 > [!NOTE]
 > The commands starting with `pnpm run db:*` are used for loading environment variables into them.
 
@@ -167,7 +174,7 @@ pnpm run db:studio
 
 ## 🔗 Base routes
 - API: http://localhost:3333
-- API Docs: http://localhost:3333/docs
+- API Docs: http://localhost:3333/docs (not available when `NODE_ENV` is `production`)
 - WEB: http://localhost:3000/
 
 ## 🧑🏼‍💻 RBAC: Roles and Permissions
@@ -199,4 +206,4 @@ pnpm run db:studio
 - Only administrators and project authors are able update/delete a project;
 - Only auth users can update their preferences;
 - Members are able to leave a organization that they are in;
-- Invites can be accepted or rejected by anyone with the link;
+- Anyone with the link can see an invite, but only the account with the invited e-mail can accept or reject it;

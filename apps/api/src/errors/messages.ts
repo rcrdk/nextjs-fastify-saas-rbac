@@ -3,6 +3,8 @@ export const errors = {
 	api: {
 		VALIDATION_ERROR: 'Validation error',
 		SERVER_ERROR: 'Internal server error',
+		TOO_MANY_REQUESTS: 'Too many attempts, wait a few minutes and try again',
+		INVALID_NAME: 'Use a name with at least one letter from A to Z or one number',
 	},
 	services: {
 		SEND_EMAIL: 'An error occurred while trying to send the e-mail',
@@ -24,6 +26,7 @@ export const errors = {
 		NOT_PASSWORD_FOUND: 'User does not have a password, use social sign-in',
 		INVALID_CREDENTIALS: 'Invalid credentials',
 		INVALID_TOKEN: 'Invalid authentication token',
+		INVALID_PROVIDER_CODE: 'Invalid or expired sign-in code, try again',
 		INVALID_EMAIL_TOKEN: 'The token provied is not valid. Note: The code is valid for 5 minutes',
 		INVALID_PASSWORD_TOKEN: 'Unable to reset password. Ensure your recovery code is valid and try again. Note: The code is valid for 5 minutes',
 		LAST_METHOD_AVAILABLE: 'This service is the only access method available. Set a password or connect with another provider first',

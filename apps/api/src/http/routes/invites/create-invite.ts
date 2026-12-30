@@ -7,7 +7,9 @@ import { errors } from '@/errors/messages'
 import { createInviteEmail } from '@/http/emails/create-invite-email-email'
 import { auth } from '@/http/middlewares/auth'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
 import { getUserPermissions } from '@/utils/get-user-permissions'
+import { userEmailRateLimit } from '@/utils/rate-limit'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 import { UnauthorizedError } from '../_errors/unauthorized-error'
@@ -19,6 +21,7 @@ export async function createInvite(app: FastifyInstance) {
 		.post(
 			'/organization/:slug/invites',
 			{
+				config: userEmailRateLimit,
 				schema: {
 					tags: ['Invites'],
 					summary: 'Create a new invite.',
@@ -27,7 +30,7 @@ export async function createInvite(app: FastifyInstance) {
 						slug: z.string(),
 					}),
 					body: z.object({
-						email: z.string().email(),
+						email: emailSchema,
 						role: rolesSchema,
 					}),
 					response: {

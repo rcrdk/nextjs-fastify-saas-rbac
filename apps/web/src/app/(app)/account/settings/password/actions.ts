@@ -4,6 +4,7 @@ import { HTTPError } from 'ky'
 import { revalidateTag } from 'next/cache'
 
 import { auth } from '@/auth'
+import { setSessionToken } from '@/auth/session'
 import { updateAccountPassword } from '@/http/account/update-account-password'
 import { errors } from '@/messages/error'
 import { success } from '@/messages/success'
@@ -25,10 +26,13 @@ export async function updatePasswordAction(data: FormData) {
 		result.data
 
 	try {
-		await updateAccountPassword({
+		const { token } = await updateAccountPassword({
 			currentPassword,
 			newPassword,
 		})
+
+		// The other sessions ended with the old password, this one goes on
+		await setSessionToken(token)
 
 		revalidateTag('get-profile')
 	} catch (error) {

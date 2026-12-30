@@ -5,6 +5,9 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
+import { createSessionToken } from '@/utils/create-session-token'
+import { passwordRateLimit } from '@/utils/rate-limit'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -12,11 +15,12 @@ export async function authenticateWithPassword(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
 		'/sessions/password',
 		{
+			config: passwordRateLimit,
 			schema: {
 				tags: ['Auth'],
 				summary: 'Authenticate with e-mail and password.',
 				body: z.object({
-					email: z.string().email(),
+					email: emailSchema,
 					password: z.string(),
 				}),
 				response: {
@@ -54,14 +58,7 @@ export async function authenticateWithPassword(app: FastifyInstance) {
 				throw new BadRequestError(errors.auth.UNVERIFIED_EMAIL)
 			}
 
-			const token = await reply.jwtSign(
-				{
-					sub: userFromEmail.id,
-				},
-				{
-					expiresIn: '7d',
-				},
-			)
+			const token = await createSessionToken(reply, userFromEmail)
 
 			return reply.status(201).send({
 				token,

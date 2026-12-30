@@ -15,8 +15,8 @@ type AppLayoutProps = Readonly<{
 	dialog: React.ReactNode
 }>
 
-export default function AppLayout({ children, dialog }: AppLayoutProps) {
-	if (!isAuthenticated()) {
+export default async function AppLayout({ children, dialog }: AppLayoutProps) {
+	if (!(await isAuthenticated())) {
 		redirect('/auth/sign-in')
 	}
 

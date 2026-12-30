@@ -3,6 +3,7 @@
 import { HTTPError } from 'ky'
 import { cookies } from 'next/headers'
 
+import { setSessionToken } from '@/auth/session'
 import { resendEmailValidationCode } from '@/http/auth/resend-email-validation-code'
 import { verifyEmailAndSignIn } from '@/http/auth/verify-email-and-sign-in'
 import { acceptInvite } from '@/http/invites/accept-invite'
@@ -33,12 +34,9 @@ export async function verifyEmailAndAuthenticateAction(data: FormData) {
 			code,
 		})
 
-		const cookieStore = await cookies()
+		await setSessionToken(token)
 
-		cookieStore.set('@SAAS:token', token, {
-			maxAge: 60 * 60 * 24 * 7, // 7d
-			path: '/',
-		})
+		const cookieStore = await cookies()
 
 		const inviteId = cookieStore.get('@SAAS:inviteId')?.value
 

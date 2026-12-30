@@ -10,6 +10,7 @@ import type { GetProjectItemResponse } from '@/http/projects/get-project'
 import { getProject } from '@/http/projects/get-project'
 import { getAvatarUrl } from '@/utils/get-avatar-url'
 import { getFirstName } from '@/utils/get-first-name'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 import { timeFromNow, timeFullFormated } from '@/utils/time-formated'
 
 import { ProjectDropdownSettings } from './dropdown'
@@ -107,7 +108,7 @@ export default async function Project({ params }: { params: Params }) {
 					>
 						<Avatar className="size-7">
 							<AvatarImage
-								src={getAvatarUrl(
+								src={getUserAvatarUrl(
 									project.owner?.avatarUrl,
 									project.owner?.email,
 								)}
@@ -148,7 +149,10 @@ export default async function Project({ params }: { params: Params }) {
 				>
 					<Avatar className="size-7">
 						<AvatarImage
-							src={getAvatarUrl(project.owner?.avatarUrl, project.owner?.email)}
+							src={getUserAvatarUrl(
+								project.owner?.avatarUrl,
+								project.owner?.email,
+							)}
 						/>
 						<AvatarFallback>
 							<IconUser size={20} className="text-muted-foreground/50" />

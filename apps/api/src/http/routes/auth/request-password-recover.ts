@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { errors } from '@/errors/messages'
 import { passwordRecoverEmail } from '@/http/emails/password-recover-email'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
+import { emailRateLimit } from '@/utils/rate-limit'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -12,11 +14,12 @@ export async function requestPasswordRecover(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
 		'/password/recover',
 		{
+			config: emailRateLimit,
 			schema: {
 				tags: ['Auth'],
 				summary: 'Request password recover.',
 				body: z.object({
-					email: z.string().email(),
+					email: emailSchema,
 				}),
 				response: {
 					201: z.null(),

@@ -6,6 +6,8 @@ import { errors } from '@/errors/messages'
 import { changeAccountEmail } from '@/http/emails/change-account-email'
 import { auth } from '@/http/middlewares/auth'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
+import { userEmailRateLimit } from '@/utils/rate-limit'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -16,13 +18,14 @@ export async function updateAccount(app: FastifyInstance) {
 		.put(
 			'/users',
 			{
+				config: userEmailRateLimit,
 				schema: {
 					tags: ['Account'],
 					summary: 'Update account informations.',
 					security: [{ bearerAuth: [] }],
 					body: z.object({
 						name: z.string(),
-						email: z.string().email(),
+						email: emailSchema,
 					}),
 				},
 			},
@@ -53,23 +56,24 @@ export async function updateAccount(app: FastifyInstance) {
 					throw new BadRequestError(errors.user.NOT_FOUND)
 				}
 
-				const hasAnEmailChangePending = await prisma.token.findFirst({
-					where: {
-						userId,
-						type: 'EMAIL_CHANGE_VALIDATION',
-					},
-				})
-
 				const { email: currentEmail } = currentUser
 
-				if (currentEmail !== newEmail && !hasAnEmailChangePending) {
-					const { id: verificationCode } = await prisma.token.create({
-						data: {
-							userId,
-							type: 'EMAIL_CHANGE_VALIDATION',
-							payload: newEmail,
-						},
-					})
+				if (currentEmail !== newEmail) {
+					const [, { id: verificationCode }] = await prisma.$transaction([
+						prisma.token.deleteMany({
+							where: {
+								userId,
+								type: 'EMAIL_CHANGE_VALIDATION',
+							},
+						}),
+						prisma.token.create({
+							data: {
+								userId,
+								type: 'EMAIL_CHANGE_VALIDATION',
+								payload: newEmail,
+							},
+						}),
+					])
 
 					try {
 						await changeAccountEmail({

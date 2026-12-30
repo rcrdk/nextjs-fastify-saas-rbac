@@ -3,6 +3,7 @@
 import { HTTPError } from 'ky'
 import { cookies } from 'next/headers'
 
+import { setSessionToken } from '@/auth/session'
 import { signInWithPassword } from '@/http/auth/sign-in-with-password'
 import { acceptInvite } from '@/http/invites/accept-invite'
 import { errors } from '@/messages/error'
@@ -29,12 +30,9 @@ export async function signinWithEmailAndPassword(data: FormData) {
 			password,
 		})
 
-		const cookieStore = await cookies()
+		await setSessionToken(token)
 
-		cookieStore.set('@SAAS:token', token, {
-			maxAge: 60 * 60 * 24 * 7, // 7d
-			path: '/',
-		})
+		const cookieStore = await cookies()
 
 		const inviteId = cookieStore.get('@SAAS:inviteId')?.value
 

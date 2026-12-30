@@ -40,8 +40,6 @@ export async function deleteProject(app: FastifyInstance) {
 				const { organization, membership } =
 					await request.getCurrentUserMembership(slug)
 
-				console.log(projectId, organization.id)
-
 				const project = await prisma.project.findUnique({
 					where: {
 						id: projectId,

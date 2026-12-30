@@ -9,7 +9,6 @@ import { useQuery } from '@tanstack/react-query'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 
-import { getProjects } from '@/http/projects/get-projects'
 import { getAvatarUrl } from '@/utils/get-avatar-url'
 
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
@@ -23,6 +22,7 @@ import {
 	DropdownMenuTrigger,
 } from '../ui/dropdown-menu'
 import { Skeleton } from '../ui/skeleton'
+import { getProjectsAction } from './actions'
 
 export function ProjectSwitcher() {
 	const { slug: organizationSlug, project: projectSlug } = useParams<{
@@ -32,7 +32,7 @@ export function ProjectSwitcher() {
 
 	const { data, isLoading } = useQuery({
 		queryKey: [organizationSlug, 'projects'],
-		queryFn: () => getProjects({ organizationSlug }),
+		queryFn: () => getProjectsAction(organizationSlug),
 		enabled: !!organizationSlug,
 	})
 

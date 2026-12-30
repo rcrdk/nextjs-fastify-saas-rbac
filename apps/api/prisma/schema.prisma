@@ -14,6 +14,7 @@ model User {
   emailValidatedAt DateTime? @map("email_validated_at")
   passwordHash     String?   @map("password_hash")
   avatarUrl        String?   @map("avatar_url")
+  sessionVersion   Int       @default(0) @map("session_version")
   createdAt        DateTime  @default(now()) @map("created_at")
   updatedAt        DateTime  @updatedAt @map("updated_at")
 

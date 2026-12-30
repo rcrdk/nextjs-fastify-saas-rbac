@@ -9,8 +9,13 @@ function capitalizeFirstLetter(value: string) {
 }
 
 async function seed() {
-	await prisma.user.deleteMany()
-	await prisma.organization.deleteMany()
+	const hasUsers = (await prisma.user.count()) > 0
+
+	if (hasUsers) {
+		throw new Error(
+			'The database already has users. Run "pnpm db:reset" to delete everything and seed it again.',
+		)
+	}
 
 	const passwordHashed = await hash('123456', 1)
 
@@ -249,4 +254,5 @@ seed()
 	.catch(async (e) => {
 		console.error(e)
 		await prisma.$disconnect()
+		process.exit(1)
 	})

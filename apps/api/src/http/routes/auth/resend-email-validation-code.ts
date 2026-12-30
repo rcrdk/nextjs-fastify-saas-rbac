@@ -5,6 +5,8 @@ import { z } from 'zod'
 import { errors } from '@/errors/messages'
 import { verifyAccountEmail } from '@/http/emails/verify-account-email'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
+import { emailRateLimit } from '@/utils/rate-limit'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -12,11 +14,12 @@ export async function resendEmailValidationCode(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
 		'/users/resend-email-validation-code',
 		{
+			config: emailRateLimit,
 			schema: {
 				tags: ['Auth'],
 				summary: 'Resend a validation code by e-mail.',
 				body: z.object({
-					email: z.string().email(),
+					email: emailSchema,
 				}),
 				response: {
 					200: z.null(),
@@ -36,7 +39,7 @@ export async function resendEmailValidationCode(app: FastifyInstance) {
 			})
 
 			if (!userFromEmail) {
-				throw new BadRequestError(errors.auth.INVALID_CREDENTIALS)
+				return reply.status(200).send(null)
 			}
 
 			const { id: validationCode } = await prisma.token.create({

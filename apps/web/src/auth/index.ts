@@ -5,10 +5,12 @@ import { redirect } from 'next/navigation'
 import { getMembership } from '@/http/account/get-membership'
 import { getProfile } from '@/http/account/get-profile'
 
-export async function isAuthenticated() {
-	const cookieStore = await cookies()
+import { getSessionToken } from './session'
 
-	return !!cookieStore.get('@SAAS:token')?.value
+export async function isAuthenticated() {
+	const token = await getSessionToken()
+
+	return !!token
 }
 
 export async function getCurrentOrganization() {
@@ -47,11 +49,7 @@ export async function ability() {
 }
 
 export async function auth() {
-	const cookieStore = await cookies()
-
-	const token = cookieStore.get('@SAAS:token')?.value
-
-	if (!token) {
+	if (!(await isAuthenticated())) {
 		redirect('/api/auth/sign-out')
 	}
 

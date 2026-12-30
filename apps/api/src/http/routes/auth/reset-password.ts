@@ -6,6 +6,7 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
 import { validateStrongPasswordSchema } from '@/schemas/validate-strong-password-schema'
 
 import { UnauthorizedError } from '../_errors/unauthorized-error'
@@ -20,7 +21,7 @@ export async function resetPassword(app: FastifyInstance) {
 				body: z
 					.object({
 						code: z.string().uuid(),
-						email: z.string().email(),
+						email: emailSchema,
 						password: z.string(),
 					})
 					.superRefine(validateStrongPasswordSchema),
@@ -77,6 +78,7 @@ export async function resetPassword(app: FastifyInstance) {
 					},
 					data: {
 						passwordHash: hashedPassword,
+						sessionVersion: { increment: 1 },
 					},
 				}),
 				prisma.token.deleteMany({

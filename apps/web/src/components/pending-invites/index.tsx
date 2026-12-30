@@ -13,14 +13,17 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 
-import { getPendingInvites } from '@/http/invites/get-pending-invites'
 import { getRoleName } from '@/utils/get-role-name'
 import { timeFromNow, timeFullFormated } from '@/utils/time-formated'
 
 import { Button } from '../ui/button'
 import { Popover, PopoverTrigger } from '../ui/popover'
 import { Skeleton } from '../ui/skeleton'
-import { acceptInviteAction, rejectInviteAction } from './action'
+import {
+	acceptInviteAction,
+	getPendingInvitesAction,
+	rejectInviteAction,
+} from './action'
 
 export function PendingInvites() {
 	const queryClient = useQueryClient()
@@ -29,7 +32,7 @@ export function PendingInvites() {
 
 	const { data, isLoading } = useQuery({
 		queryKey: ['pending-invites'],
-		queryFn: getPendingInvites,
+		queryFn: () => getPendingInvitesAction(),
 		enabled: isOpen,
 	})
 

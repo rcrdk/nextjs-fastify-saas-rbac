@@ -3,7 +3,9 @@ import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+import { isAuthenticated } from '@/auth'
 import { consumeOAuthState } from '@/auth/oauth'
+import { setSessionToken } from '@/auth/session'
 import { connectGithub } from '@/http/account/providers/connect-github'
 import { signInWithGithub } from '@/http/auth/sign-in-with-github'
 import { acceptInvite } from '@/http/invites/accept-invite'
@@ -32,7 +34,7 @@ export async function GET(request: NextRequest) {
 		)
 	}
 
-	const hasAuthUser = cookieStore.get('@SAAS:token')
+	const hasAuthUser = await isAuthenticated()
 
 	if (hasAuthUser) {
 		try {
@@ -66,12 +68,17 @@ export async function GET(request: NextRequest) {
 		return NextResponse.redirect(redirectCurrentUser)
 	}
 
-	const { token } = await signInWithGithub({ code })
+	try {
+		const { token } = await signInWithGithub({ code })
 
-	cookieStore.set('@SAAS:token', token, {
-		maxAge: 60 * 60 * 24 * 7, // 7d
-		path: '/',
-	})
+		await setSessionToken(token)
+	} catch (error) {
+		if (!(error instanceof HTTPError)) throw error
+
+		const { message } = await error.response.json()
+
+		return NextResponse.json({ message }, { status: error.response.status })
+	}
 
 	const inviteId = cookieStore.get('@SAAS:inviteId')?.value
 
