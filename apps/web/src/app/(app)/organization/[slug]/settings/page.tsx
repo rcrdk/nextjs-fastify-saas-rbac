@@ -1,3 +1,4 @@
+import { organizationSchema } from '@saas/auth'
 import type { Metadata } from 'next'
 
 import { OrganizationForm } from '@/app/(app)/organization/form'
@@ -31,13 +32,16 @@ export default async function OrganizationSettingsPage() {
 	const currentOrganization = await getCurrentOrganization()
 	const permissions = await ability()
 
-	const canUpdateOrganization = permissions?.can('update', 'Organization')
 	const canShutdownOrganization = permissions?.can('delete', 'Organization')
 	const canGetBilling = permissions?.can('get', 'Billing')
 
 	const { organization } = await getOrganization({
 		organizationSlug: currentOrganization!,
 	})
+
+	const authOrganization = organizationSchema.parse(organization)
+
+	const canUpdateOrganization = permissions?.can('update', authOrganization)
 
 	return (
 		<div className="w-full space-y-6 self-start sm:space-y-8">

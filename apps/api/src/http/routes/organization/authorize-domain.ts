@@ -1,14 +1,17 @@
 import dns from 'node:dns'
 
+import { organizationSchema } from '@saas/auth'
 import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import z from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { getUserPermissions } from '@/utils/get-user-permissions'
 
 import { auth } from '../../middlewares/auth'
 import { BadRequestError } from '../_errors/bad-request-error'
+import { UnauthorizedError } from '../_errors/unauthorized-error'
 
 const dnsPromisses = dns.promises
 
@@ -39,14 +42,16 @@ export async function authorizeDomain(app: FastifyInstance) {
 				const { slug: organizationSlug } = request.params
 				const { domain, shouldAttachUsersByDomain } = request.body
 
-				const organization = await prisma.organization.findUnique({
-					where: {
-						slug: organizationSlug,
-					},
-				})
+				const userId = await request.getCurrentUserId()
+				const { membership, organization } =
+					await request.getCurrentUserMembership(organizationSlug)
 
-				if (!organization) {
-					throw new BadRequestError(errors.organizations.entity.NOT_FOUND)
+				const authOrganization = organizationSchema.parse(organization)
+
+				const { cannot } = getUserPermissions(userId, membership.role)
+
+				if (cannot('update', authOrganization)) {
+					throw new UnauthorizedError(errors.organizations.entity.CANNOT_UPDATE)
 				}
 
 				const formatedDomain = `_saas.${domain}`

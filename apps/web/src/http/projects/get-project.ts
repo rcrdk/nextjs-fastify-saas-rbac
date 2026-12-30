@@ -14,7 +14,7 @@ export interface GetProjectItemResponse {
 	organizationId: string
 	createdAt: string
 	updatedAt: string
-	ownerId: string
+	ownerId: string | null
 	owner: {
 		id: string
 		name: string | null
