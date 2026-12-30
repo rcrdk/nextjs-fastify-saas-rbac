@@ -1,0 +1,47 @@
+{
+	"$schema": "https://json.schemastore.org/claude-code-settings.json",
+	"permissions": {
+		"allow": [
+			"Bash(git status:*)",
+			"Bash(git diff:*)",
+			"Bash(git log:*)",
+			"Bash(git branch --list:*)",
+			"Bash(git branch --show-current:*)",
+			"Glob",
+			"Grep"
+		],
+		"ask": [
+			"Bash(git push:*)",
+			"Bash(git commit:*)"
+		],
+		"deny": [
+			"Read(.env)",
+			"Read(.env.local)",
+			"Read(.env.*.local)",
+			"Read(.env.production)",
+			"Read(.env.development)",
+			"Read(.env.test)",
+			"Read(.env.staging)",
+			"Read(.env.preview)",
+			"Read(.env.dev)",
+			"Read(.env.prod)"
+		]
+	},
+	"hooks": {
+		"PreToolUse": [
+			{
+				"matcher": "Bash",
+				"hooks": [
+					{
+						"type": "command",
+						"command": "node",
+						"args": [
+							"${CLAUDE_PROJECT_DIR}/.claude/hooks/rcrdk-guard-bash.mjs"
+						],
+						"timeout": 10
+					}
+				]
+			}
+		]
+	}
+}

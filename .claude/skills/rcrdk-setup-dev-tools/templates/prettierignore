@@ -1,0 +1,7 @@
+/node_modules
+/.next
+/out
+/build
+
+# Kit files must stay unchanged, or agent-kit updates see them as edited
+.claude/

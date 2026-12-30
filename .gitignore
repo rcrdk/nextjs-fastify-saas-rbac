@@ -40,3 +40,6 @@ yarn-error.log*
 TODO.md
 private_key.*
 public_key.*
+
+# Claude Code
+.claude/settings.local.json
