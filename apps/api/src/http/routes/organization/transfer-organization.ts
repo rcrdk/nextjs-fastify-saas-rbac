@@ -128,7 +128,7 @@ export async function transferOrganization(app: FastifyInstance) {
 					throw new BadRequestError(errors.services.SEND_EMAIL)
 				}
 
-				return reply.status(204).send()
+				return reply.status(204).send(null)
 			},
 		)
 }

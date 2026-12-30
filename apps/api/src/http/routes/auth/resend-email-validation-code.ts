@@ -56,7 +56,7 @@ export async function resendEmailValidationCode(app: FastifyInstance) {
 				throw new BadRequestError(errors.services.SEND_EMAIL)
 			}
 
-			return reply.status(200).send()
+			return reply.status(200).send(null)
 		},
 	)
 }

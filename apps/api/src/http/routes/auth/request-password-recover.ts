@@ -31,7 +31,7 @@ export async function requestPasswordRecover(app: FastifyInstance) {
 			})
 
 			if (!userWithEmail) {
-				return reply.status(201).send()
+				return reply.status(201).send(null)
 			}
 
 			const { id: code } = await prisma.token.create({
@@ -51,7 +51,7 @@ export async function requestPasswordRecover(app: FastifyInstance) {
 				throw new BadRequestError(errors.services.SEND_EMAIL)
 			}
 
-			return reply.status(201).send()
+			return reply.status(201).send(null)
 		},
 	)
 }
