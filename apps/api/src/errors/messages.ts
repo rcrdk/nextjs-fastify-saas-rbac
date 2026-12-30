@@ -14,6 +14,7 @@ export const errors = {
 	user: {
 		ALREADY_EXISTS: 'An user with same e-mail already exists',
 		NOT_FOUND: 'User not found',
+		CANNOT_UPDATE: 'You are not allowed to update this user',
 		ACCOUNT_NOT_FOUND: 'Account not found',
 		EMAIL_VALIDATION_NOT_FOUND: 'E-mail change validation not found',
 		EMAIL_VALIDATION_EXPIRED: 'E-mail change validation does not exists or already expired',
