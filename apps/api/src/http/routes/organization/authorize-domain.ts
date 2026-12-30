@@ -110,7 +110,7 @@ export async function authorizeDomain(app: FastifyInstance) {
 					},
 				})
 
-				reply.status(204).send()
+				reply.status(204).send(null)
 			},
 		)
 }

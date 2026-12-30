@@ -44,7 +44,7 @@ export async function leaveOrganization(app: FastifyInstance) {
 					},
 				})
 
-				return reply.status(200).send()
+				return reply.status(200).send(null)
 			},
 		)
 }

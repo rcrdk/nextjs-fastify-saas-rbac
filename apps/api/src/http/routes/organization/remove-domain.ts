@@ -57,7 +57,7 @@ export async function removeDomain(app: FastifyInstance) {
 					},
 				})
 
-				reply.status(204).send()
+				reply.status(204).send(null)
 			},
 		)
 }
