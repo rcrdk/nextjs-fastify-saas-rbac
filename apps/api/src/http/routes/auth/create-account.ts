@@ -39,13 +39,6 @@ export async function createAccount(app: FastifyInstance) {
 				throw new BadRequestError(errors.user.ALREADY_EXISTS)
 			}
 
-			const autoJoinOrganization = await prisma.organization.findFirst({
-				where: {
-					domain: email.split('@').at(1),
-					shouldAttachUsersByDomain: true,
-				},
-			})
-
 			const hashedPassword = await hash(password, 8)
 
 			const { id: userId } = await prisma.user.create({
@@ -53,13 +46,6 @@ export async function createAccount(app: FastifyInstance) {
 					name,
 					email,
 					passwordHash: hashedPassword,
-					memberOn: autoJoinOrganization
-						? {
-								create: {
-									organizationId: autoJoinOrganization.id,
-								},
-							}
-						: undefined,
 				},
 			})
 

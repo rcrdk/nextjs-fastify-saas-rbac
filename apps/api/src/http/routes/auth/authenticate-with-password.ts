@@ -22,7 +22,6 @@ export async function authenticateWithPassword(app: FastifyInstance) {
 				response: {
 					201: z.object({
 						token: z.string(),
-						emailValidatedAt: z.date().nullable(),
 					}),
 				},
 			},
@@ -51,6 +50,10 @@ export async function authenticateWithPassword(app: FastifyInstance) {
 				throw new BadRequestError(errors.auth.INVALID_CREDENTIALS)
 			}
 
+			if (!userFromEmail.emailValidatedAt) {
+				throw new BadRequestError(errors.auth.UNVERIFIED_EMAIL)
+			}
+
 			const token = await reply.jwtSign(
 				{
 					sub: userFromEmail.id,
@@ -62,7 +65,6 @@ export async function authenticateWithPassword(app: FastifyInstance) {
 
 			return reply.status(201).send({
 				token,
-				emailValidatedAt: userFromEmail.emailValidatedAt,
 			})
 		},
 	)

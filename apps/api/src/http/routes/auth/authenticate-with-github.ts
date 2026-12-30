@@ -6,6 +6,7 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { claimUnverifiedUser } from '@/utils/claim-unverified-user'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -132,6 +133,10 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 						avatarUrl,
 					},
 				})
+			}
+
+			if (!user.emailValidatedAt) {
+				await claimUnverifiedUser({ userId: user.id, email })
 			}
 
 			account = await prisma.account.findUnique({

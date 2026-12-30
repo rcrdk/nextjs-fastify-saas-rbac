@@ -6,6 +6,7 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { getDomainMembership } from '@/utils/get-domain-membership'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -78,6 +79,11 @@ export async function verifyEmailAndAuthenticate(app: FastifyInstance) {
 				throw new BadRequestError(errors.auth.INVALID_EMAIL_TOKEN)
 			}
 
+			const memberOn = await getDomainMembership({
+				userId: userFromEmail.id,
+				email,
+			})
+
 			await prisma.$transaction([
 				prisma.user.update({
 					where: {
@@ -85,6 +91,7 @@ export async function verifyEmailAndAuthenticate(app: FastifyInstance) {
 					},
 					data: {
 						emailValidatedAt: new Date(),
+						memberOn,
 					},
 				}),
 				prisma.token.deleteMany({

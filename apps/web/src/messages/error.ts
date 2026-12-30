@@ -6,7 +6,4 @@ export const errors = {
 	files: {
 		NOT_FOUND: 'Select a file to update',
 	},
-	auth: {
-		UNVERIFIED_EMAIL: 'You must have a verified e-mail to access your account',
-	},
 }
