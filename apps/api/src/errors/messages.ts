@@ -27,6 +27,8 @@ export const errors = {
 		INVALID_EMAIL_TOKEN: 'The token provied is not valid. Note: The code is valid for 5 minutes',
 		INVALID_PASSWORD_TOKEN: 'Unable to reset password. Ensure your recovery code is valid and try again. Note: The code is valid for 5 minutes',
 		LAST_METHOD_AVAILABLE: 'This service is the only access method available. Set a password or connect with another provider first',
+		UNVERIFIED_EMAIL: 'You must have a verified e-mail to access your account',
+		GOOGLE_EMAIL_NOT_VERIFIED: 'Your Google account does not have a verified e-mail to authenticate',
 		GITHUB_EMAIL_NOT_FOUND: 'Your GitHub account does not have an e-mail to authenticate',
 		PASSWORD_NUMBER: 'Enter one number.',
 		PASSWORD_UPPER: 'Enter one upper case letter.',
