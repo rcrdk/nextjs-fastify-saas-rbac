@@ -1,4 +1,5 @@
 import type { Role } from '@saas/auth'
+import { HTTPError } from 'ky'
 
 import { API } from '@/lib/api-client'
 
@@ -25,7 +26,18 @@ interface GetInviteResponse {
 }
 
 export async function getInvite({ inviteId }: GetInviteRequest) {
-	const result = await API.get(`invites/${inviteId}`).json<GetInviteResponse>()
+	try {
+		const result = await API.get(
+			`invites/${inviteId}`,
+		).json<GetInviteResponse>()
 
-	return result
+		return result
+	} catch (error) {
+		const isMissing =
+			error instanceof HTTPError && error.response.status === 400
+
+		if (isMissing) return { invite: null }
+
+		throw error
+	}
 }

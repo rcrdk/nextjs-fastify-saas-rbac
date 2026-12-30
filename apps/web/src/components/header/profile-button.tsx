@@ -2,8 +2,8 @@ import { IconChevronDown, IconLogout, IconSettings } from '@tabler/icons-react'
 import Link from 'next/link'
 
 import { auth } from '@/auth'
-import { getAvatarUrl } from '@/utils/get-avatar-url'
 import { getInitials } from '@/utils/get-initials'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import {
@@ -21,7 +21,7 @@ export async function ProfileButton() {
 		<DropdownMenu>
 			<DropdownMenuTrigger className="flex select-none items-center outline-none">
 				<Avatar className="mr-1 size-9">
-					<AvatarImage src={getAvatarUrl(user.avatarUrl, user.email)} />
+					<AvatarImage src={getUserAvatarUrl(user.avatarUrl, user.email)} />
 					<AvatarFallback className="text-xs font-medium">
 						{getInitials(user.name ?? 'My Account')}
 					</AvatarFallback>

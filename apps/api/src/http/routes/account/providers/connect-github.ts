@@ -48,13 +48,17 @@ export async function connectGitHub(app: FastifyInstance) {
 
 			const githubAccessTokenData = await githubAccessTokenResponse.json()
 
-			const { access_token: GitHubAccessToken } = z
+			const githubAccessToken = z
 				.object({
 					access_token: z.string(),
 					token_type: z.literal('bearer'),
 					scope: z.string(),
 				})
-				.parse(githubAccessTokenData)
+				.safeParse(githubAccessTokenData)
+
+			if (!githubAccessToken.success) {
+				throw new BadRequestError(errors.auth.INVALID_PROVIDER_CODE)
+			}
 			
 			/**
 			* Fetch
@@ -62,7 +66,7 @@ export async function connectGitHub(app: FastifyInstance) {
 			const githubUserResponse = await fetch('https://api.github.com/user', {
 				method: 'GET',
 				headers: {
-					Authorization: `Bearer ${GitHubAccessToken}`,
+					Authorization: `Bearer ${githubAccessToken.data.access_token}`,
 				},
 			})
 

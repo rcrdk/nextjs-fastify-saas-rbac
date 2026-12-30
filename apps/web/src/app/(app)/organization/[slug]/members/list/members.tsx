@@ -7,8 +7,8 @@ import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table'
 import { getMembership } from '@/http/account/get-membership'
 import { getMembers } from '@/http/members/get-members'
 import { getOrganization } from '@/http/organizations/get-organization'
-import { getAvatarUrl } from '@/utils/get-avatar-url'
 import { getRoleName } from '@/utils/get-role-name'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 
 import { MembersDropdownActions } from './dropdown'
 
@@ -45,7 +45,7 @@ export async function MemberList() {
 								<TableCell className="py-1.5 pr-0">
 									<Avatar className="block h-8 w-8">
 										<AvatarImage
-											src={getAvatarUrl(member.avatarUrl, member.email)}
+											src={getUserAvatarUrl(member.avatarUrl, member.email)}
 										/>
 										<AvatarFallback className="text-xs font-medium">
 											<IconUser

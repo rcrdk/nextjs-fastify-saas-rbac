@@ -5,7 +5,8 @@
 	"main": "src/index.ts",
 	"types": "src/index.ts",
 	"scripts": {
-		"lint": "eslint src --ext .ts --fix"
+		"lint": "eslint src --ext .ts",
+		"lint:fix": "pnpm lint --fix"
 	},
 	"devDependencies": {
 		"@saas/eslint-config": "workspace:*",

@@ -6,7 +6,9 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
 import { claimUnverifiedUser } from '@/utils/claim-unverified-user'
+import { createSessionToken } from '@/utils/create-session-token'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -50,7 +52,7 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 
 			const googleAccessTokenData = await googleAccessTokenResponse.json()
 
-			const { access_token: GoogleAccessToken } = z
+			const googleAccessToken = z
 				.object({
 					access_token: z.string(),
 					expires_in: z.coerce.number().int(),
@@ -59,13 +61,17 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 					token_type: z.literal('Bearer'),
 					id_token: z.string(),
 				})
-				.parse(googleAccessTokenData)
+				.safeParse(googleAccessTokenData)
+
+			if (!googleAccessToken.success) {
+				throw new BadRequestError(errors.auth.INVALID_PROVIDER_CODE)
+			}
 			
 			/**
 			 * Fetch
 			 */
 			const googleUserInfoURL = new URL('oauth2/v3/userinfo', 'https://www.googleapis.com')
-			googleUserInfoURL.searchParams.set('access_token', GoogleAccessToken)
+			googleUserInfoURL.searchParams.set('access_token', googleAccessToken.data.access_token)
 			
 			const githubUserResponse = await fetch(googleUserInfoURL, {
 				method: 'GET',
@@ -85,7 +91,7 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 					name: z.string(),
 					given_name: z.string(),
 					picture: z.string(),
-					email: z.string().email(),
+					email: emailSchema,
 					email_verified: z.boolean(),
 				})
 				.parse(githubUserData)
@@ -93,29 +99,21 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 			/**
 			 * Actions
 			 */
-			let token: string
-
-			let account = await prisma.account.findUnique({
+			const connectedAccount = await prisma.account.findUnique({
 				where: {
 					provider_providerAccountId: {
 						provider: 'GOOGLE',
 						providerAccountId: googleId,
 					},
 				},
+				include: { user: true },
 			})
 
 			/**
 			 * If account already connected, sign-in
 			 */
-			if (account) {
-				token = await reply.jwtSign(
-					{
-						sub: account.userId,
-					},
-					{
-						expiresIn: '7d',
-					},
-				)
+			if (connectedAccount) {
+				const token = await createSessionToken(reply, connectedAccount.user)
 
 				return reply.status(201).send({ token })
 			}
@@ -143,10 +141,10 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 			}
 
 			if (!user.emailValidatedAt) {
-				await claimUnverifiedUser({ userId: user.id, email })
+				user = await claimUnverifiedUser({ userId: user.id, email })
 			}
 
-			account = await prisma.account.findUnique({
+			const account = await prisma.account.findUnique({
 				where: {
 					provider_userId: {
 						provider: 'GOOGLE',
@@ -156,7 +154,7 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 			})
 
 			if (!account) {
-				account = await prisma.account.create({
+				await prisma.account.create({
 					data: {
 						provider: 'GOOGLE',
 						providerAccountId: googleId,
@@ -165,14 +163,7 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 				})
 			}
 
-			token = await reply.jwtSign(
-				{
-					sub: user.id,
-				},
-				{
-					expiresIn: '7d',
-				},
-			)
+			const token = await createSessionToken(reply, user)
 
 			return reply.status(201).send({ token })
 		},

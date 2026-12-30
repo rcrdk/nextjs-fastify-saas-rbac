@@ -54,12 +54,20 @@ export async function acceptInvite(app: FastifyInstance) {
 				}
 
 				await prisma.$transaction([
-					prisma.member.create({
-						data: {
+					// Who already joined, by domain for example, keeps the current role
+					prisma.member.upsert({
+						where: {
+							organizationId_userId: {
+								organizationId: invite.organizationId,
+								userId,
+							},
+						},
+						create: {
 							userId,
 							organizationId: invite.organizationId,
 							role: invite.role,
 						},
+						update: {},
 					}),
 					prisma.invite.delete({
 						where: {

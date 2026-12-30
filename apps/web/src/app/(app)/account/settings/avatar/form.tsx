@@ -5,15 +5,13 @@ import toast from 'react-hot-toast'
 
 import { FormAvatar } from '@/components/form-avatar'
 import { useFormState } from '@/hooks/use-form-state'
-import { getAvatarUrl } from '@/utils/get-avatar-url'
 
 import { updateAvatarAction } from './actions'
 
 interface AvatarFormProps {
 	initialData: {
 		userId: string
-		email: string
-		avatarUrl: string | null
+		avatarUrl?: string
 	}
 }
 
@@ -59,7 +57,7 @@ export function AvatarForm({ initialData }: AvatarFormProps) {
 			ref={form}
 		>
 			<FormAvatar
-				currentAvatar={getAvatarUrl(initialData.avatarUrl, initialData.email)}
+				currentAvatar={initialData.avatarUrl}
 				loading={isPending}
 				receiver="USER"
 				onSelectFile={onSelectFile}

@@ -4,7 +4,10 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
-    "lint": "turbo lint"
+    "lint": "turbo lint",
+    "lint:fix": "turbo lint:fix",
+    "typecheck": "pnpm --filter @saas/web typecheck && pnpm --filter @saas/web exec tsc --noEmit -p ../api",
+    "test": "turbo test"
   },
   "devDependencies": {
     "@types/node": "^22.7.5",

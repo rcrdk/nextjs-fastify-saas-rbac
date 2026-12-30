@@ -30,7 +30,7 @@ export async function authorizeDomain(app: FastifyInstance) {
 						slug: z.string(),
 					}),
 					body: z.object({
-						domain: z.string(),
+						domain: z.string().toLowerCase(),
 						shouldAttachUsersByDomain: z.boolean().optional(),
 					}),
 					response: {

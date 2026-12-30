@@ -12,8 +12,8 @@ import {
 	CardTitle,
 } from '@/components/ui/card'
 import { getProjects } from '@/http/projects/get-projects'
-import { getAvatarUrl } from '@/utils/get-avatar-url'
 import { getFirstName } from '@/utils/get-first-name'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 import { timeFromNow, timeFullFormated } from '@/utils/time-formated'
 
 export async function ProjectsList() {
@@ -39,7 +39,7 @@ export async function ProjectsList() {
 					<CardFooter className="flex flex-row items-center gap-1.5">
 						<Avatar className="size-5">
 							<AvatarImage
-								src={getAvatarUrl(
+								src={getUserAvatarUrl(
 									project.owner?.avatarUrl,
 									project.owner?.email,
 								)}

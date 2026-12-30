@@ -6,7 +6,9 @@ import { z } from 'zod'
 
 import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { emailSchema } from '@/schemas/email-schema'
 import { claimUnverifiedUser } from '@/utils/claim-unverified-user'
+import { createSessionToken } from '@/utils/create-session-token'
 
 import { BadRequestError } from '../_errors/bad-request-error'
 
@@ -49,13 +51,17 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 
 			const githubAccessTokenData = await githubAccessTokenResponse.json()
 
-			const { access_token: GitHubAccessToken } = z
+			const githubAccessToken = z
 				.object({
 					access_token: z.string(),
 					token_type: z.literal('bearer'),
 					scope: z.string(),
 				})
-				.parse(githubAccessTokenData)
+				.safeParse(githubAccessTokenData)
+
+			if (!githubAccessToken.success) {
+				throw new BadRequestError(errors.auth.INVALID_PROVIDER_CODE)
+			}
 			
 			/**
 			* Fetch
@@ -63,7 +69,7 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 			const githubUserResponse = await fetch('https://api.github.com/user', {
 				method: 'GET',
 				headers: {
-					Authorization: `Bearer ${GitHubAccessToken}`,
+					Authorization: `Bearer ${githubAccessToken.data.access_token}`,
 				},
 			})
 
@@ -79,7 +85,7 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 					id: z.coerce.number().int().transform(String),
 					avatar_url: z.string().url(),
 					name: z.string().nullable(),
-					email: z.string().email().nullable(),
+					email: emailSchema.nullable(),
 				})
 				.parse(githubUserData)
 
@@ -90,29 +96,21 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 				throw new BadRequestError(errors.auth.GITHUB_EMAIL_NOT_FOUND)
 			}
 
-			let token: string
-
-			let account = await prisma.account.findUnique({
+			const connectedAccount = await prisma.account.findUnique({
 				where: {
 					provider_providerAccountId: {
 						provider: 'GITHUB',
 						providerAccountId: githubId,
 					},
 				},
+				include: { user: true },
 			})
 
 			/**
 			 * If account already connected, sign-in
 			 */
-			if (account) {
-				token = await reply.jwtSign(
-					{
-						sub: account.userId,
-					},
-					{
-						expiresIn: '7d',
-					},
-				)
+			if (connectedAccount) {
+				const token = await createSessionToken(reply, connectedAccount.user)
 
 				return reply.status(201).send({ token })
 			}
@@ -136,10 +134,10 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 			}
 
 			if (!user.emailValidatedAt) {
-				await claimUnverifiedUser({ userId: user.id, email })
+				user = await claimUnverifiedUser({ userId: user.id, email })
 			}
 
-			account = await prisma.account.findUnique({
+			const account = await prisma.account.findUnique({
 				where: {
 					provider_userId: {
 						provider: 'GITHUB',
@@ -149,7 +147,7 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 			})
 
 			if (!account) {
-				account = await prisma.account.create({
+				await prisma.account.create({
 					data: {
 						provider: 'GITHUB',
 						providerAccountId: githubId,
@@ -158,14 +156,7 @@ export async function authenticateWithGitHub(app: FastifyInstance) {
 				})
 			}
 
-			token = await reply.jwtSign(
-				{
-					sub: user.id,
-				},
-				{
-					expiresIn: '7d',
-				},
-			)
+			const token = await createSessionToken(reply, user)
 
 			return reply.status(201).send({ token })
 		},

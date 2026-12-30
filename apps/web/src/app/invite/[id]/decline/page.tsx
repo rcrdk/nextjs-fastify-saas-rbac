@@ -1,14 +1,15 @@
 import { IconCircleCheck, IconCircleX, IconUser } from '@tabler/icons-react'
+import { HTTPError } from 'ky'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { redirect } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { getInvite } from '@/http/invites/get-invite'
 import { rejectInvite } from '@/http/invites/reject-invite'
-import { getAvatarUrl } from '@/utils/get-avatar-url'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 import { timeFromNow, timeFullFormated } from '@/utils/time-formated'
 
 type Params = Promise<{ id: string }>
@@ -22,10 +23,19 @@ export default async function RejectInvitePage({ params }: { params: Params }) {
 
 	const { invite } = await getInvite({ inviteId })
 
+	if (!invite) notFound()
+
 	async function rejectInviteAction() {
 		'use server'
 
-		await rejectInvite({ inviteId })
+		try {
+			await rejectInvite({ inviteId })
+		} catch (error) {
+			if (!(error instanceof HTTPError)) throw error
+
+			// The invite page explains why it is no longer available
+			redirect(`/invite/${inviteId}`)
+		}
 
 		redirect('/')
 	}
@@ -36,7 +46,10 @@ export default async function RejectInvitePage({ params }: { params: Params }) {
 				<div className="flex flex-col items-center space-y-4">
 					<Avatar className="size-16">
 						<AvatarImage
-							src={getAvatarUrl(invite.author?.avatarUrl, invite.author?.email)}
+							src={getUserAvatarUrl(
+								invite.author?.avatarUrl,
+								invite.author?.email,
+							)}
 						/>
 
 						<AvatarFallback className="text-md font-medium">

@@ -5,13 +5,17 @@ interface updateAccountPasswordRequest {
 	newPassword: string
 }
 
-type updateAccountPasswordResponse = void
+interface updateAccountPasswordResponse {
+	token: string
+}
 
 export async function updateAccountPassword({
 	currentPassword,
 	newPassword,
 }: updateAccountPasswordRequest): Promise<updateAccountPasswordResponse> {
-	await API.patch('users/passwords', {
+	const result = await API.patch('users/passwords', {
 		json: { currentPassword, password: newPassword },
-	})
+	}).json<updateAccountPasswordResponse>()
+
+	return result
 }

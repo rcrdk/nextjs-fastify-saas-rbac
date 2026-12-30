@@ -49,7 +49,7 @@ export async function connectGoogle(app: FastifyInstance) {
 
 			const googleAccessTokenData = await googleAccessTokenResponse.json()
 
-			const { access_token: GoogleAccessToken } = z
+			const googleAccessToken = z
 				.object({
 					access_token: z.string(),
 					expires_in: z.coerce.number().int(),
@@ -58,13 +58,17 @@ export async function connectGoogle(app: FastifyInstance) {
 					token_type: z.literal('Bearer'),
 					id_token: z.string(),
 				})
-				.parse(googleAccessTokenData)
+				.safeParse(googleAccessTokenData)
+
+			if (!googleAccessToken.success) {
+				throw new BadRequestError(errors.auth.INVALID_PROVIDER_CODE)
+			}
 			
 			/**
 			* Fetch
 			*/
 			const googleUserInfoURL = new URL('oauth2/v3/userinfo', 'https://www.googleapis.com')
-			googleUserInfoURL.searchParams.set('access_token', GoogleAccessToken)
+			googleUserInfoURL.searchParams.set('access_token', googleAccessToken.data.access_token)
 			
 			const githubUserResponse = await fetch(googleUserInfoURL, {
 				method: 'GET',

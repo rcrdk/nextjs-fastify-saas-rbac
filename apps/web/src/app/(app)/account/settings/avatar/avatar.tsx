@@ -6,6 +6,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from '@/components/ui/card'
+import { getUserAvatarUrl } from '@/utils/get-user-avatar-url'
 
 import { AvatarForm } from './form'
 
@@ -27,8 +28,7 @@ export async function Avatar() {
 				<AvatarForm
 					initialData={{
 						userId: user.id,
-						email: user.email,
-						avatarUrl: user.avatarUrl,
+						avatarUrl: getUserAvatarUrl(user.avatarUrl, user.email),
 					}}
 				/>
 			</CardContent>
