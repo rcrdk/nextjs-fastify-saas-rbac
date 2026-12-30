@@ -4,8 +4,11 @@ import type { FastifyInstance } from 'fastify'
 import type { ZodTypeProvider } from 'fastify-type-provider-zod'
 import { z } from 'zod'
 
+import { errors } from '@/errors/messages'
 import { prisma } from '@/lib/prisma'
+import { claimUnverifiedUser } from '@/utils/claim-unverified-user'
 
+import { BadRequestError } from '../_errors/bad-request-error'
 
 export async function authenticateWithGoogle(app: FastifyInstance) {
 	app.withTypeProvider<ZodTypeProvider>().post(
@@ -74,6 +77,7 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 				sub: googleId,
 				name,
 				email,
+				email_verified: isEmailVerified,
 				picture: avatarUrl,
 			} = z
 				.object({
@@ -116,6 +120,10 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 				return reply.status(201).send({ token })
 			}
 
+			if (!isEmailVerified) {
+				throw new BadRequestError(errors.auth.GOOGLE_EMAIL_NOT_VERIFIED)
+			}
+
 			/**
 			 * If account not connected, sign-in
 			 */
@@ -132,6 +140,10 @@ export async function authenticateWithGoogle(app: FastifyInstance) {
 						avatarUrl,
 					},
 				})
+			}
+
+			if (!user.emailValidatedAt) {
+				await claimUnverifiedUser({ userId: user.id, email })
 			}
 
 			account = await prisma.account.findUnique({

@@ -13,8 +13,8 @@ export const permissions: Record<Role, PermissionsByRole> = {
 	ADMIN(user, { can, cannot }) {
 		can('manage', 'all')
 
-		cannot(['update', 'transfer_ownership'], 'Organization')
-		can(['update', 'transfer_ownership'], 'Organization', {
+		cannot(['update', 'delete', 'transfer_ownership'], 'Organization')
+		can(['update', 'delete', 'transfer_ownership'], 'Organization', {
 			ownerId: { $eq: user.id },
 		})
 	},

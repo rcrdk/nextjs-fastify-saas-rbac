@@ -24,18 +24,10 @@ export async function signinWithEmailAndPassword(data: FormData) {
 	const { email, password } = result.data
 
 	try {
-		const { token, emailValidatedAt } = await signInWithPassword({
+		const { token } = await signInWithPassword({
 			email,
 			password,
 		})
-
-		if (!emailValidatedAt) {
-			return {
-				success: false,
-				message: errors.auth.UNVERIFIED_EMAIL,
-				errors: null,
-			}
-		}
 
 		const cookieStore = await cookies()
 

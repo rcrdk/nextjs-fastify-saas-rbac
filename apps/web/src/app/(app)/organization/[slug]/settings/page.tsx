@@ -32,7 +32,6 @@ export default async function OrganizationSettingsPage() {
 	const currentOrganization = await getCurrentOrganization()
 	const permissions = await ability()
 
-	const canShutdownOrganization = permissions?.can('delete', 'Organization')
 	const canGetBilling = permissions?.can('get', 'Billing')
 
 	const { organization } = await getOrganization({
@@ -42,6 +41,7 @@ export default async function OrganizationSettingsPage() {
 	const authOrganization = organizationSchema.parse(organization)
 
 	const canUpdateOrganization = permissions?.can('update', authOrganization)
+	const canShutdownOrganization = permissions?.can('delete', authOrganization)
 
 	return (
 		<div className="w-full space-y-6 self-start sm:space-y-8">

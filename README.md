@@ -83,7 +83,7 @@ This project contains all the necessary boilerplate to setup a multi-tenant SaaS
 
 **Organization members:** in this section the owner can manage the existing members of the organization being able to change their roles, remove them or transfer the ownership of the organization to one of them. There is also the option to invite new members for a specific role by sending an e-mail with the invitation link.
 
-**Organization settings:** the owner has control of the entire organization: (1) change the avatar and its unique name; (2) It is possible to configure a unique domain, so new app users after signing up with the e-mail containing the domain could auto-join the organization. To be able to use a domain on organization, the owner must verify the domain ownership by setting a TXT entry on domain DNS records configuration of their domain; (3) The billing section, also shown to the billing member, is where the usage stats of organization are; (4) Finally, there it the option to shutdown the organization with all its data.
+**Organization settings:** the owner has control of the entire organization: (1) change the avatar and its unique name; (2) It is possible to configure a unique domain, so new app users could auto-join the organization after signing up with an e-mail containing the domain and verifying it. To be able to use a domain on organization, the owner must verify the domain ownership by setting a TXT entry on domain DNS records configuration of their domain; (3) The billing section, also shown to the billing member, is where the usage stats of organization are; (4) Finally, there it the option to shutdown the organization with all its data.
 
 The API was developed using Fastify along with Prisma ORM and PostgreSQL as database; It was configured nodemailer to deal with transactional and validation e-mails; It was created a Cloudflare R2 bucket to store users, organizations and projects avatars using AWS SDK to establish the connection.
 
@@ -174,8 +174,8 @@ pnpm run db:studio
 
 | Description              | Owner | Member | Billing | Anonymous |
 | ------------------------ | ----- | ------ | ------- | --------- |
-| Update organization      | ✅    | ❌      | ❌      | ❌        |
-| Delete organization      | ✅    | ❌      | ❌      | ❌        |
+| Update organization      | 🟡    | ❌      | ❌      | ❌        |
+| Delete organization      | 🟡    | ❌      | ❌      | ❌        |
 | Invite a member          | ✅    | ❌      | ❌      | ❌        |
 | Revoke an invite         | ✅    | ❌      | ❌      | ❌        |
 | List members             | ✅    | ✅      | ✅      | ❌        |
@@ -194,7 +194,8 @@ pnpm run db:studio
 > 🟡 allowed with conditions
 
 **Conditions:**
-- Only owners are able to transfer organization ownership;
+- Only the organization owner is able to update it, delete it or transfer its ownership, other administrators are not;
+- The owner cannot be removed or have the role changed before transferring the ownership;
 - Only administrators and project authors are able update/delete a project;
 - Only auth users can update their preferences;
 - Members are able to leave a organization that they are in;

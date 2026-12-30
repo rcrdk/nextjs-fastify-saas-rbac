@@ -8,6 +8,5 @@ export const errors = {
 	},
 	auth: {
 		INVALID_OAUTH_STATE: 'Invalid or expired sign-in, try again',
-		UNVERIFIED_EMAIL: 'You must have a verified e-mail to access your account',
 	},
 }
