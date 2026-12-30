@@ -9,9 +9,12 @@ Project context is in `.claude/rules/project.md`. Shared rules are in `.claude/r
 From the root:
 
 ```bash
-pnpm dev     # API and web app
-pnpm lint    # ESLint and Prettier. Uses --fix, so it changes files
-pnpm build   # Production build. The web app needs the environment variables
+pnpm dev       # API and web app
+pnpm lint      # ESLint and Prettier. Only reports
+pnpm lint:fix  # Same, and changes files
+pnpm typecheck # API and web app
+pnpm test      # API tests. Needs DATABASE_URL of a migrated database made for tests
+pnpm build     # Production build. The web app needs the environment variables
 ```
 
 From `apps/api`:
@@ -21,8 +24,6 @@ pnpm db:migrate   # Create and apply migrations
 pnpm db:studio    # Open Prisma Studio
 pnpm db:reset     # Deletes all data in the database. Ask first
 ```
-
-There is no typecheck or test script.
 
 ## Structure
 

@@ -12,16 +12,18 @@ Public boilerplate for a multi-tenant SaaS with authentication and role-based ac
 - **Database**: PostgreSQL
 - **Styling**: Tailwind CSS 3, shadcn/ui, Radix UI
 - **Permissions**: CASL, in `packages/auth`
-- **Tests**: none configured. Skip test steps in the shared rules until a runner is added
+- **Tests**: Node.js test runner through `tsx`, only in `apps/api`. Import `@/test/setup-env` first in every spec
 - **Deploy**: Vercel (web), Render (API), Neon (database), according to the README
 - **GitHub account**: `rcrdk`
 
 ## Architecture
 
 - pnpm and Turborepo monorepo: `apps/` for the API and web app, `packages/` for shared code, `config/` for shared tooling.
-- Each API route is one file in `apps/api/src/http/routes/<domain>/`, registered in `server.ts`.
+- Each API route is one file in `apps/api/src/http/routes/<domain>/`, registered in `app.ts`. `server.ts` only starts it.
 - Routes load the member with `request.getCurrentUserMembership(slug)` and check permissions with CASL. Every new route must do both.
-- The web app calls the API through the functions in `apps/web/src/http/`.
+- The web app calls the API through the functions in `apps/web/src/http/`, only on the server. Client components use server actions, because the session cookie is `httpOnly`.
+- `apps/api/src/utils/rate-limit.ts` limits password attempts and e-mails. Every new route that checks a password or sends an e-mail must use one of its configs. Never limit by IP: all calls from the web app share one.
+- The session token carries `sessionVersion`. Incrementing it on the user ends every open session.
 
 ## Conventions
 
