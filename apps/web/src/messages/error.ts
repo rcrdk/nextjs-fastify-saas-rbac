@@ -6,4 +6,7 @@ export const errors = {
 	files: {
 		NOT_FOUND: 'Select a file to update',
 	},
+	auth: {
+		INVALID_OAUTH_STATE: 'Invalid or expired sign-in, try again',
+	},
 }
