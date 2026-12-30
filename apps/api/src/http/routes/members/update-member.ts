@@ -8,6 +8,7 @@ import { auth } from '@/http/middlewares/auth'
 import { prisma } from '@/lib/prisma'
 import { getUserPermissions } from '@/utils/get-user-permissions'
 
+import { BadRequestError } from '../_errors/bad-request-error'
 import { UnauthorizedError } from '../_errors/unauthorized-error'
 
 export async function updateMember(app: FastifyInstance) {
@@ -45,6 +46,23 @@ export async function updateMember(app: FastifyInstance) {
 				if (cannot('update', 'User')) {
 					throw new UnauthorizedError(
 						errors.organizations.members.CANNOT_UPDATE,
+					)
+				}
+
+				const member = await prisma.member.findUnique({
+					where: {
+						id: memberId,
+						organizationId: organization.id,
+					},
+				})
+
+				if (!member) {
+					throw new BadRequestError(errors.organizations.entity.NOT_MEMBER)
+				}
+
+				if (member.userId === organization.ownerId) {
+					throw new UnauthorizedError(
+						errors.organizations.members.CANNOT_UPDATE_OWNER,
 					)
 				}
 

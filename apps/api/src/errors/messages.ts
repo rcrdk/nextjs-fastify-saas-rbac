@@ -41,6 +41,7 @@ export const errors = {
 			ALREADY_EXISTS: 'There is another organization using the same name. Choose a different one',
 			CANNOT_SHUTDOWN: 'You are not allowed to shutdown this organization',
 			CANNOT_TRANSFER: 'You are not allowed to transfer ownership of this organization',
+			ALREADY_OWNER: 'This user is already the owner of this organization',
 			CANNOT_UPDATE: 'You are not allowed to update this organization',
 			CANNOT_LEAVE: 'You are the owner of this organization, to leave it you must transfer the ownership first',
 		},
@@ -58,6 +59,8 @@ export const errors = {
 			CANNOT_LIST: 'You are not allowed to list organization members',
 			CANNOT_DELETE: 'You are not allowed to remove this organization member',
 			CANNOT_UPDATE: 'You are not allowed to update this organization member',
+			CANNOT_UPDATE_OWNER: 'The role of the organization owner cannot be changed, transfer the ownership first',
+			CANNOT_DELETE_OWNER: 'The organization owner cannot be removed, transfer the ownership first',
 		},
 		invites: {
 			NOT_FOUND: 'Invite not found or expired',
