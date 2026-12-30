@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+import { consumeOAuthState } from '@/auth/oauth'
 import { connectGithub } from '@/http/account/providers/connect-github'
 import { signInWithGithub } from '@/http/auth/sign-in-with-github'
 import { acceptInvite } from '@/http/invites/accept-invite'
@@ -18,6 +19,15 @@ export async function GET(request: NextRequest) {
 	if (!code) {
 		return NextResponse.json(
 			{ message: 'GitHub OAuth code was not found' },
+			{ status: 400 },
+		)
+	}
+
+	const isStateValid = await consumeOAuthState(searchParams.get('state'))
+
+	if (!isStateValid) {
+		return NextResponse.json(
+			{ message: errors.auth.INVALID_OAUTH_STATE },
 			{ status: 400 },
 		)
 	}

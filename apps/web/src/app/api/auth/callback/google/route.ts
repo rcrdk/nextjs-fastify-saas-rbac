@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import type { NextRequest } from 'next/server'
 import { NextResponse } from 'next/server'
 
+import { consumeOAuthState } from '@/auth/oauth'
 import { connectGoogle } from '@/http/account/providers/connect-google'
 import { signInWithGoogle } from '@/http/auth/sign-in-with-google'
 import { acceptInvite } from '@/http/invites/accept-invite'
@@ -21,6 +22,15 @@ export async function GET(request: NextRequest) {
 	}
 
 	const cookieStore = await cookies()
+
+	const isStateValid = await consumeOAuthState(searchParams.get('state'))
+
+	if (!isStateValid) {
+		return NextResponse.json(
+			{ message: errors.auth.INVALID_OAUTH_STATE },
+			{ status: 400 },
+		)
+	}
 
 	const hasAuthUser = cookieStore.get('@SAAS:token')
 
