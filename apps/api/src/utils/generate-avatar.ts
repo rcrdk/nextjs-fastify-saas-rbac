@@ -1,4 +1,3 @@
-/* eslint-disable prettier/prettier */
 import { randomUUID } from 'node:crypto'
 
 import type { MultipartFile } from '@fastify/multipart'

@@ -54,7 +54,7 @@ export default async function Project({ params }: { params: Params }) {
 		})
 
 		project = projectData
-	} catch (error) {
+	} catch {
 		redirect(`/organization/${currentOrganization}`)
 	}
 

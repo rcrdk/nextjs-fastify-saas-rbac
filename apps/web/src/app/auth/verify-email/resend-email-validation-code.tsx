@@ -1,7 +1,6 @@
 'use client'
 
 import { IconCircleCheck, IconCircleX, IconLoader2 } from '@tabler/icons-react'
-import { useEffect, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { useFormState } from '@/hooks/use-form-state'
@@ -15,17 +14,11 @@ interface ResendEmailValidationCodeProps {
 export function ResendEmailValidationCode({
 	email,
 }: ResendEmailValidationCodeProps) {
-	const [retry, setRetry] = useState(true)
-
 	const [{ success, message, errors }, handleSubmit, isPending] = useFormState(
 		resendEmailValidationCodeAction,
 	)
 
-	useEffect(() => {
-		if (errors || success || (!success && message)) {
-			setRetry(false)
-		}
-	}, [errors, isPending, message, success])
+	const retry = !errors && !success && !message
 
 	return (
 		<form onSubmit={handleSubmit}>

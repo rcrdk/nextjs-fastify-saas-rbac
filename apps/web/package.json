@@ -6,7 +6,7 @@
     "dev": "pnpm env:load next dev -p 3000",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint src --ext .ts,.tsx",
+    "lint": "eslint src",
     "lint:fix": "pnpm lint --fix",
     "typecheck": "next typegen && tsc --noEmit",
     "env:load": "dotenv -e ../../.env --"
@@ -53,10 +53,5 @@
     "tailwindcss": "^3.4.16",
     "typescript": "^5"
   },
-  "prettier": "@saas/prettier-config",
-  "eslintConfig": {
-    "extends": [
-      "@saas/eslint-config/next"
-    ]
-  }
+  "prettier": "@saas/prettier-config"
 }

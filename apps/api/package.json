@@ -11,7 +11,7 @@
 		"db:reset": "pnpm env:load prisma migrate reset",
 		"db:studio": "pnpm env:load prisma studio",
 		"env:load": "dotenv -e ../../.env --",
-		"lint": "eslint src prisma --ext .ts",
+		"lint": "eslint src prisma",
 		"lint:fix": "pnpm lint --fix",
 		"test": "tsx --test 'src/**/*.spec.ts'"
 	},
@@ -51,10 +51,5 @@
 	"prisma": {
 		"seed": "tsx prisma/seed.ts"
 	},
-	"prettier": "@saas/prettier-config",
-	"eslintConfig": {
-		"extends": [
-			"@saas/eslint-config/node"
-		]
-	}
+	"prettier": "@saas/prettier-config"
 }
