@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 
 import { getCurrentOrganization } from '@/auth'
 import { createOrganization } from '@/http/organizations/create-organization'
@@ -30,7 +30,7 @@ export async function createOrganizationAction(data: FormData) {
 			name,
 		})
 
-		revalidateTag('organizations')
+		updateTag('organizations')
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -80,7 +80,7 @@ export async function updateOrganizationAction(data: FormData) {
 			name,
 		})
 
-		revalidateTag('organizations')
+		updateTag('organizations')
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

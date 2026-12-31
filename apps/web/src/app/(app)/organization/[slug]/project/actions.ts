@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 
 import { getCurrentOrganization } from '@/auth'
 import { createProject } from '@/http/projects/create-project'
@@ -35,7 +35,7 @@ export async function createProjectAction(data: FormData) {
 			description,
 		})
 
-		revalidateTag(`${currentOrganization}/projects`)
+		updateTag(`${currentOrganization}/projects`)
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

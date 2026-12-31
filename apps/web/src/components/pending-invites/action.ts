@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 
 import { acceptInvite } from '@/http/invites/accept-invite'
 import { getPendingInvites } from '@/http/invites/get-pending-invites'
@@ -13,7 +13,7 @@ export async function getPendingInvitesAction() {
 export async function acceptInviteAction(inviteId: string) {
 	await acceptInvite({ inviteId })
 
-	revalidateTag('organizations')
+	updateTag('organizations')
 }
 
 export async function rejectInviteAction(inviteId: string) {
