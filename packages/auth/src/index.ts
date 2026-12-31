@@ -1,31 +1,28 @@
 import type { CreateAbility, MongoAbility } from '@casl/ability'
 import { AbilityBuilder, createMongoAbility } from '@casl/ability'
-import { z } from 'zod'
+import type { z } from 'zod'
 
 import { errors } from './messages/error'
 import type { User } from './models/user'
 import { permissions } from './permissions'
-import { billingSubject } from './subjects/billing'
-import { inviteSubject } from './subjects/invite'
-import { organizationSubject } from './subjects/organization'
-import { projectSubject } from './subjects/project'
-import { userSubject } from './subjects/user'
+import type { billingSubject } from './subjects/billing'
+import type { inviteSubject } from './subjects/invite'
+import type { organizationSubject } from './subjects/organization'
+import type { projectSubject } from './subjects/project'
+import type { userSubject } from './subjects/user'
 
 export * from './models/organization'
 export * from './models/project'
 export * from './models/user'
 export * from './roles'
 
-const appAbilitiesSchema = z.union([
-	userSubject,
-	projectSubject,
-	organizationSubject,
-	inviteSubject,
-	billingSubject,
-	z.tuple([z.literal('manage'), z.literal('all')]),
-])
-
-type AppAbilities = z.infer<typeof appAbilitiesSchema>
+type AppAbilities =
+	| z.infer<typeof userSubject>
+	| z.infer<typeof projectSubject>
+	| z.infer<typeof organizationSubject>
+	| z.infer<typeof inviteSubject>
+	| z.infer<typeof billingSubject>
+	| ['manage', 'all']
 
 export type AppAbility = MongoAbility<AppAbilities>
 export const createAppAbility = createMongoAbility as CreateAbility<AppAbility>

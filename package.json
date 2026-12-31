@@ -11,7 +11,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.7.5",
-    "eslint": "8.57.0",
+    "eslint": "9.39.5",
     "turbo": "^2.10.8"
   },
   "pnpm": {

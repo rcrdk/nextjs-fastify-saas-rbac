@@ -1,5 +1,3 @@
-/* eslint-disable prettier/prettier */
-
 import fastifyMultipart from '@fastify/multipart'
 import type { AvatarReceipient } from '@prisma/client'
 import { organizationSchema, projectSchema } from '@saas/auth'

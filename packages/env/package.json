@@ -17,10 +17,5 @@
 		"@t3-oss/env-nextjs": "^0.13.11",
 		"zod": "4.6.7"
 	},
-	"prettier": "@saas/prettier-config",
-	"eslintConfig": {
-		"extends": [
-			"@saas/eslint-config/library"
-		]
-	}
+	"prettier": "@saas/prettier-config"
 }
