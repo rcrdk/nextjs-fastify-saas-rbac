@@ -2,7 +2,7 @@
 
 import type { Role } from '@saas/auth'
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -23,7 +23,7 @@ export async function removeMemberAction(memberId: string) {
 			memberId,
 		})
 
-		updateTag(`${currentOrganization}/members`)
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -64,7 +64,7 @@ export async function transferOrganizationOwnershipAction(
 			action,
 		})
 
-		updateTag(`${currentOrganization}/members`)
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -116,7 +116,7 @@ export async function updateMemberAction(memberId: string, role: Role) {
 			role,
 		})
 
-		updateTag(`${currentOrganization}/members`)
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

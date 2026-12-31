@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 
 import { leaveOrganization } from '@/http/organizations/leave-organization'
 import { errors } from '@/messages/error'
@@ -13,7 +13,7 @@ export async function leaveOrganizationAction(organizationSlug: string) {
 			organizationSlug,
 		})
 
-		updateTag('organizations')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

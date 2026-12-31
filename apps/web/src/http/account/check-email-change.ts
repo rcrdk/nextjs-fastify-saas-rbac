@@ -11,11 +11,7 @@ interface CheckEmailChangeResponse {
 }
 
 export async function checkEmailChange() {
-	const result = await API.get('users/email', {
-		next: {
-			tags: ['account-email'],
-		},
-	}).json<CheckEmailChangeResponse>()
+	const result = await API.get('users/email').json<CheckEmailChangeResponse>()
 
 	return result
 }

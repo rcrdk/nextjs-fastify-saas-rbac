@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 
 import { cancelEmailChange } from '@/http/account/cancel-email-change'
 import { confirmEmailChange } from '@/http/account/confirm-email-change'
@@ -27,8 +27,7 @@ export async function saveInformationsAction(data: FormData) {
 			email,
 		})
 
-		updateTag('get-profile')
-		updateTag('account-email')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -55,7 +54,7 @@ export async function cancelEmailChangeAction() {
 	try {
 		await cancelEmailChange()
 
-		updateTag('account-email')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -93,8 +92,7 @@ export async function confirmEmailChangeAction(data: FormData) {
 			code,
 		})
 
-		updateTag('get-profile')
-		updateTag('account-email')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

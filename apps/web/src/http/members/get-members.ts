@@ -20,11 +20,9 @@ interface GetMembersResponse {
 }
 
 export async function getMembers({ organizationSlug }: GetMembersRequest) {
-	const result = await API.get(`organization/${organizationSlug}/members`, {
-		next: {
-			tags: [`${organizationSlug}/members`],
-		},
-	}).json<GetMembersResponse>()
+	const result = await API.get(
+		`organization/${organizationSlug}/members`,
+	).json<GetMembersResponse>()
 
 	return result
 }
