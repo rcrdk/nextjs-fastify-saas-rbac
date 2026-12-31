@@ -2,8 +2,11 @@ name: CI
 
 on:
   pull_request:
+    # Nothing here is built or tested, so these changes alone do not need a run
+    paths-ignore: ["**/*.md", ".claude/**", LICENSE]
   push:
     branches: [main]
+    paths-ignore: ["**/*.md", ".claude/**", LICENSE]
 
 permissions:
   contents: read
