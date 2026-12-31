@@ -207,3 +207,6 @@ DATABASE_URL=postgresql://... pnpm test # needs a migrated database, use one mad
 - Only auth users can update their preferences;
 - Members are able to leave a organization that they are in;
 - Anyone with the link can see an invite, but only the account with the invited e-mail can accept or reject it;
+
+## 📄 License
+This repository has no license. Part of the code comes from a [Rocketseat](https://www.rocketseat.com.br/) course, so I cannot license it as a whole. Third-party code, including the files in `.claude/`, keeps its own license: see the [agent-kit credits](.claude/skills/rcrdk-licenses.md).
