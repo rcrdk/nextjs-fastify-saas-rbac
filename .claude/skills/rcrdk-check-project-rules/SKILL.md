@@ -2,8 +2,8 @@
 name: rcrdk-check-project-rules
 description: Checks every change on the branch against the project's rules and docs, then asks before fixing. Use when preparing a branch for merge.
 disable-model-invocation: true
-argument-hint: "[optional base branch, defaults to main]"
-allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git merge-base:*), Read, Glob, Grep
+argument-hint: "[optional base branch, defaults to the repository's default branch]"
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git merge-base:*), Bash(git branch --show-current), Bash(git symbolic-ref --short refs/remotes/origin/HEAD), Read, Glob, Grep
 ---
 
 # Check project rules
@@ -34,15 +34,16 @@ Say in the output which rules were applied. A project rule wins over a kit rule 
 
 ## Discover branch changes
 
-1. Run in parallel:
+1. Find the base branch: the one the user named, or the default branch from `git symbolic-ref --short refs/remotes/origin/HEAD`. If that prints nothing, ask which branch to compare with.
+2. Run in parallel:
    - `git branch --show-current`
-   - `git merge-base HEAD main` (fallback: `master`, then `origin/main`, then `origin/master`)
+   - `git merge-base HEAD <base>`
    - `git diff --name-status <merge-base>..HEAD`
    - `git diff <merge-base>..HEAD` (full diff for context)
    - `git status` (include unstaged/untracked on top of branch diff)
-2. Include **all paths** from the branch diff plus any **uncommitted** changes not yet on the branch.
-3. Skip binary-only or generated artifacts unless the user cares about them; note skipped paths briefly.
-4. Do **not** commit staged/unstaged files as part of this command.
+3. Include **all paths** from the branch diff plus any **uncommitted** changes not yet on the branch.
+4. Skip binary-only or generated artifacts unless the user cares about them; note skipped paths briefly.
+5. Do **not** commit staged/unstaged files as part of this command.
 
 ## Review procedure
 
@@ -66,7 +67,7 @@ For each changed file:
    - `function` exports in utils instead of `const` arrow
    - Component helpers that should be extracted utils
    - Test files mixed into production commits (informational only — do not rewrite history)
-   - User text fields without `plainTextString` validation → security
+   - User text fields without the project's text validation → security
    - **Docs drift** — see [Docs drift review](#docs-drift-review) below
 
 Prefer **actionable** findings over nitpicks. Skip style issues Prettier/ESLint already auto-fix on commit unless they would fail CI.
@@ -93,7 +94,7 @@ Add a **### Docs drift** section to the output (even when empty):
 ```text
 ### Docs drift
 - `src/features/billing/…`: routes added — update docs/features/billing.md (Public API, Routes)
-- `docs/status/application.md`: billing row still ❌ after Task 17 shipped — update status
+- `docs/status/application.md`: billing is still listed as pending after it shipped — update status
 ```
 
 Severity:
@@ -177,7 +178,7 @@ Before editing, check whether the summary has any **Open questions** (or equival
    - Present **numbered options** (what you could do). Use the AskUserQuestion tool when available (single question per call); otherwise list options clearly in chat.
    - Each option should be concrete and mutually exclusive where possible, e.g.:
      - A) Keep current behavior; add test documenting it
-     - B) Change behavior to fall back to `developmentCard` when filtered gallery is empty
+     - B) Change behavior to show the default list when the filter has no results
      - C) Skip this item for now
 4. **Stop and wait** for the user's answer. Do not ask the next question in the same turn.
 5. After each answer, record the chosen option, then ask the **next** unanswered question the same way.

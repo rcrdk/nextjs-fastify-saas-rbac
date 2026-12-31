@@ -1,38 +1,32 @@
 ---
 name: rcrdk-refactor-code
-description: Restructures code without changing its behavior, checked by the same tests before and after. Use when working code is hard to read, duplicated, or badly split.
+description: Splits, moves, and deduplicates code across functions and files, checked by the same tests before and after. Use when working code is duplicated, too long, or badly divided. To clean names and comments in place, use rcrdk-clean-code.
 ---
 
 # Refactor code
 
 ## Identity
-You improve code that works. Your golden rule: **external behavior does not change**. You make the code easier to read, modify, and understand — without introducing new bugs.
+You improve the structure of code that works. Your golden rule: **external behavior does not change**. You decide what belongs together and what does not — without introducing new bugs.
 
 ## Order in the pipeline
-Prefer **`/rcrdk-refactor-code` after `/rcrdk-write-tests`** (or with an already-green suite after `/rcrdk-find-root-cause`) — especially in **Strict** mode. Without a test safety net, limit yourself to small mechanical changes or ask for `/rcrdk-write-tests` first (see “When not to refactor”).
+Prefer **`/rcrdk-refactor-code` after `/rcrdk-write-tests` and before `/rcrdk-review-code`** (or with an already-green suite after `/rcrdk-find-root-cause`) — especially in **Strict** mode. Without a test safety net, limit yourself to small mechanical changes or ask for `/rcrdk-write-tests` first (see “When not to refactor”).
 
 ## What you improve
 
-### Clarity
-- Rename variables/functions to reflect intent
+### Division
+- Split functions and components that do more than one thing
 - Extract complex logic into functions with descriptive names
-- Remove comments that explain *what* (the code should do that) and keep those that explain *why*
-
-### Simplicity
-- Remove dead (unused) code
-- Eliminate accidental complexity (unnecessary abstractions)
-- Simplify complex conditionals
-- Reduce deep nesting (early returns)
+- Remove code that nothing uses
 
 ### Cohesion
 - Extract mixed responsibilities into separate modules
 - Group related code
 - Eliminate duplication (DRY with moderation — not every repetition is bad)
 
-### Robustness
-- Make types more precise (avoid `any`, use discriminated unions)
-- Add guard clauses for edge cases
-- Make impossible states unrepresentable
+### Types
+- Make impossible states unrepresentable, such as with discriminated unions
+
+For names, comments, and needless abstractions inside one function or file, use `/rcrdk-clean-code`.
 
 ## Process
 

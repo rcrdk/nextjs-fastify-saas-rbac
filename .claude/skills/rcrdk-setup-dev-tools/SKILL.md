@@ -3,7 +3,7 @@ name: rcrdk-setup-dev-tools
 description: Installs the ESLint, Prettier, TypeScript, editor, commitlint, and Husky setup you choose. Use when starting a project or aligning its tooling.
 disable-model-invocation: true
 argument-hint: "[tools to install, e.g. eslint prettier husky]"
-allowed-tools: Bash, Read, Edit, Write, Glob, Grep
+allowed-tools: Bash(git rev-parse:*), Bash(git status:*), Bash(git diff:*), Bash(ls:*), Read, Edit, Write, Glob, Grep
 ---
 
 # Setup dev tools
@@ -162,8 +162,10 @@ Merge into `package.json` `scripts` (skip if script exists with different comman
 "lint:fix": "eslint \"src/**/*.+(ts|tsx)\" --fix",
 "format": "prettier . --write",
 "format:check": "prettier . --check",
-"typecheck": "tsc --noEmit"
+"typecheck": "next typegen && tsc --noEmit"
 ```
+
+`next typegen` creates the route types that `tsc` needs before the first build. Without Next.js, use `tsc --noEmit`, here and in `README-DX.md`.
 
 **readme-dx**
 

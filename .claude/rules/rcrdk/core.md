@@ -9,11 +9,11 @@ These apply to every task. More detailed rules in this folder load when a matchi
 - Change only what the task needs. Do not improve, reformat, or delete unrelated code; mention it instead. Match the existing style, and remove only what your own change left unused.
 - Define how success will be checked before starting, and stop when it passes.
 - Start with the smallest version that works end to end, then add to it. Never trade a working product for unfinished complexity.
-- Do not preserve backward compatibility: remove obsolete paths instead of adding compatibility layers, fallbacks, or migrations. Do not accept a stopgap meant to be replaced later.
+- In internal code, do not preserve backward compatibility: remove obsolete paths instead of adding compatibility layers. This does not cover stored data, public APIs, or supported browsers, which need migrations, notice, and fallbacks. Do not accept a stopgap meant to be replaced later.
 - Search for existing code before writing new code. When the same logic appears twice, extract it.
 - Prefer dependencies already in the project, and check their docs and types before assuming something is missing.
 - Never use `any`, wildcard imports, `export *`, or default exports for components.
-- File and folder names are kebab-case. Tests end in `.spec.ts` or `.spec.tsx`.
+- File and folder names are kebab-case. New tests end in `.spec.ts` or `.spec.tsx`, unless the project already uses `.test`.
 - Fix type errors before test failures. Run typecheck before blaming CI failures on something else.
 - The number of requests or queries must not grow with the number of items. See [data-fetching](data-fetching.md).
 
@@ -28,7 +28,7 @@ Detect the package manager from `packageManager` in `package.json`, then the loc
 
 - Never commit unless the user asks in the current turn. "Done", "ship it", a finished plan, or a skill that says to commit does not count. Say what you would commit and wait.
 - Never push, open a pull request, or comment on one unless asked. A request to push or open a pull request is not a request to commit.
-- Never amend, use `--no-verify` or `--no-gpg-sign`, or force push a shared branch unless explicitly asked. Never merge a pull request; that is the user's call.
+- Never amend, use `--no-verify` or `--no-gpg-sign`, or force push a shared branch unless explicitly asked. Never merge a pull request unless explicitly asked.
 - Commit format: `type(scope): subject`, imperative, lowercase, no trailing period. Do not mix unrelated changes.
 
 ## GitHub CLI
@@ -91,7 +91,7 @@ The mode is set in `project.md`. Without one, use Lean for small tasks and sugge
 
 | Mode | Steps |
 | --- | --- |
-| Strict | `/rcrdk-plan-task` → `/rcrdk-implement` → `/rcrdk-find-root-cause` → `/rcrdk-write-tests` → `/rcrdk-review-code` → `/rcrdk-review-security` if it applies → `/rcrdk-refactor-code` if useful → `/rcrdk-write-docs` / `/rcrdk-manage-git` |
+| Strict | `/rcrdk-plan-task` → `/rcrdk-implement` → `/rcrdk-find-root-cause` → `/rcrdk-write-tests` → `/rcrdk-refactor-code` if useful → `/rcrdk-review-code` → `/rcrdk-review-security` if it applies → `/rcrdk-write-docs` / `/rcrdk-manage-git` |
 | Lean | `/rcrdk-implement` → `/rcrdk-find-root-cause` if needed → `/rcrdk-review-code` → `/rcrdk-manage-git`; tests and security review when they apply or are requested |
 
 Do not force these steps when the user just asks for something.

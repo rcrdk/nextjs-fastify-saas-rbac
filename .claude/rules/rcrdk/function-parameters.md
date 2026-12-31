@@ -13,10 +13,10 @@ Three or more parameters become one object. One or two positional parameters are
 
 ```typescript
 // ✅ Good
-type CreateTaskParams = { dealId: number; title: string; userId: number }
+type CreateTaskParams = { projectId: number; title: string; userId: number }
 
-const createTask = ({ dealId, title, userId }: Readonly<CreateTaskParams>) => ({ dealId, title, userId })
+const createTask = ({ projectId, title, userId }: Readonly<CreateTaskParams>) => ({ projectId, title, userId })
 
 // ❌ Bad
-const createTask = (dealId: number, title: string, userId: number) => ({ dealId, title, userId })
+const createTask = (projectId: number, title: string, userId: number) => ({ projectId, title, userId })
 ```

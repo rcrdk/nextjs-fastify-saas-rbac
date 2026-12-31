@@ -24,10 +24,4 @@ Close the current delivery per [honest delivery](../rcrdk-verify-fix/references/
 ## Status
 [Closed | Partial | Unconfirmed] — [one sentence]
 
-## What changed
-
-## What you should see now
-
-## What is still unresolved
-
-## How to test in 30 seconds
+Then the four closing sections, as written under **Honest delivery** in the [core rules](../../rules/rcrdk/core.md).

@@ -47,9 +47,9 @@ Turn a request into ordered steps that someone else could follow. **Do not write
 - [ ] `/rcrdk-implement`
 - [ ] `/rcrdk-find-root-cause` — [when]
 - [ ] `/rcrdk-write-tests` — [Strict: yes, unless waived with a reason]
+- [ ] `/rcrdk-refactor-code` — [optional, after tests pass]
 - [ ] `/rcrdk-review-code`
 - [ ] `/rcrdk-review-security` — [required, or "N/A: does not touch a sensitive surface"]
-- [ ] `/rcrdk-refactor-code` — [optional, after tests pass]
 
 ### Risks
 - [risk] — [what to do about it]

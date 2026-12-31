@@ -24,8 +24,8 @@ Forbidden: "should be fine", "seems resolved", "probably fixed".
 
 Before asking the user to test:
 
-1. Reproduce the **exact scenario** (e.g. empty inbox vs approved with 55 items — not only the happy path)
-2. Check a **real** response when possible: status, size, content, bucket, count
+1. Reproduce the **exact scenario** (e.g. the empty list and the long one — not only the happy path)
+2. Check a **real** response when possible: status, size, content, count
 3. Use the **Verification** section of `project.md` (URLs, curls, test accounts, queries)
 4. Run commands (`curl`, tests, project scripts) if the environment allows
 
@@ -37,21 +37,12 @@ Do not mix in the same patch/diff without naming:
 
 | Scope | Examples |
 |-------|----------|
-| **UX** | message, loading, visual bucket, copy |
-| **Data** | city/region in DB, migration, seed |
+| **UX** | message, loading, layout, copy |
+| **Data** | wrong or missing records, migration, seed |
 | **Backend** | endpoint, query, cache, integration |
 
 If the request mixes scopes: **list each**, implement **only what was agreed in this thread**; the rest goes under **What is still unresolved**.
 
 ## 4. Required close (every delivery)
 
-End with these four sections (`/rcrdk-summarize-delivery` expands the same format):
-
-```markdown
-## What changed
-## What you should see now
-## What is still unresolved
-## How to test in 30 seconds
-```
-
-If nothing is pending: under **What is still unresolved**, write explicitly **Nothing pending in this scope.**
+End with the four sections in **Honest delivery** in the [core rules](../../../rules/rcrdk/core.md). `/rcrdk-summarize-delivery` adds the triad and the status before them.

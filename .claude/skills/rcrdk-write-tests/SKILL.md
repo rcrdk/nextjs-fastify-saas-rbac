@@ -37,23 +37,23 @@ For a list that loads related data, assert that the request count is the same fo
 // ✅ Descriptive name — reads like a spec
 it('should return 401 when token is expired', ...)
 it('should ignore duplicate events within 5 seconds', ...)
-it('should handle empty cart gracefully', ...)
+it('should return a total of 0 when the cart is empty', ...)
 
 // ❌ Vague name
 it('works', ...)
 it('handles error', ...)
 ```
 
-### AAA structure (Arrange, Act, Assert)
+### Arrange, act, assert
+
+Separate the three steps with blank lines, not comments.
+
 ```typescript
 it('should calculate total with discount', () => {
-  // Arrange
   const cart = { items: [{ price: 100 }], discountPercent: 10 }
-  
-  // Act
+
   const total = calculateTotal(cart)
-  
-  // Assert
+
   expect(total).toBe(90)
 })
 ```

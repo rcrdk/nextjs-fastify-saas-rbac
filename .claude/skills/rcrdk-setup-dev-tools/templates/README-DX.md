@@ -18,7 +18,7 @@ Quick reference for the tooling in this project — linting, formatting, git hoo
 ┌─────────────┐     pre-push        ┌─────────────┐     ┌─────────────┐
 │  git push   │ ──────────────────► │  typecheck  │ ──► │  test:run   │
 └─────────────┘                     └─────────────┘     └─────────────┘
-                                                      tsc --noEmit → vitest run
+                                      next typegen && tsc --noEmit → vitest run
 ```
 
 ## Scripts
@@ -31,7 +31,7 @@ Quick reference for the tooling in this project — linting, formatting, git hoo
 | `pnpm lint:fix`     | ESLint with auto-fix              |
 | `pnpm format`       | Format all files with Prettier    |
 | `pnpm format:check` | Check formatting without writing  |
-| `pnpm typecheck`    | TypeScript check (`tsc --noEmit`) |
+| `pnpm typecheck`    | Route types, then TypeScript check (`next typegen && tsc --noEmit`) |
 
 After `pnpm install`, Husky hooks are enabled automatically via the `prepare` script.
 

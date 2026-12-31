@@ -1,7 +1,7 @@
 ---
 paths:
-  - '**/*.spec.ts'
-  - '**/*.spec.tsx'
+  - '**/*.spec.{ts,tsx,js,jsx,mjs}'
+  - '**/*.test.{ts,tsx,js,jsx,mjs}'
 ---
 
 # Dates in tests

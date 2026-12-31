@@ -17,7 +17,7 @@ Request bodies, params, headers, webhooks, uploads, and stored user text are unt
 
 ## User text
 
-- User text is plain text. If the project has a plain-text schema, such as `plainTextString`, use it for every user-editable field.
+- User text is plain text. If the project has a schema for plain text, use it for every user-editable field.
 - Render it as JSX children. Never use `dangerouslySetInnerHTML` for it. Rich text needs explicit approval and a vetted sanitizer.
 - Allow only expected URL protocols, normally `https:`. Block `javascript:`.
 - Never pass user input to `eval`, `new Function`, `child_process`, or a dynamic `import()`.
