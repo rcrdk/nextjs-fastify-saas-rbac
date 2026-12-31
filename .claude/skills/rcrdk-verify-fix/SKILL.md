@@ -9,7 +9,7 @@ Complements `/rcrdk-find-root-cause`, `/rcrdk-implement`, `/rcrdk-monitor-produc
 
 ## When to use
 
-- Fix that affects API, data, bucket, queue, or visible behavior in prod/staging
+- Fix that affects API, data, queue, or visible behavior in prod/staging
 - `.claude/rules/project.md` with a filled **Verification** section
 - Before closing with `/rcrdk-summarize-delivery`
 
@@ -27,7 +27,7 @@ Lint passing does not prove the build works, and passing tests do not prove the 
 ## Checklist (execute in order)
 
 1. **Exact scenario** — reproduced the reported case (not only the happy path)?
-2. **Real response** — HTTP status, body size, key fields, bucket/count?
+2. **Real response** — HTTP status, body size, key fields, count?
 3. **Before vs. after** — evidence shows a change aligned with the symptom?
 4. **Source** — log, query, automated test, curl (cite command or snippet). For visible behavior in a web page, [browser evidence](references/browser-evidence.md)
 5. **Limits** — what was **not** possible to access (prod, credential, VPN)?
@@ -38,7 +38,7 @@ Lint passing does not prove the build works, and passing tests do not prove the 
 ## Evidence verification
 
 ### Scenario reproduced
-[which scenario — e.g. empty inbox, user X]
+[which scenario — e.g. a new account without orders]
 
 ### Evidence collected
 - [type]: [concrete result]

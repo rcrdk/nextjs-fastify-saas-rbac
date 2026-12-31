@@ -2,7 +2,7 @@
 name: rcrdk-index-codebase
 description: Indexes the project in the Codebase Memory MCP and keeps the index outside the repository. Use when setting up code search, or after large changes.
 disable-model-invocation: true
-allowed-tools: Bash, Read, Edit, Glob, Grep
+allowed-tools: Bash(claude mcp list), Bash(git rev-parse:*), Bash(git status:*), Read, Glob, Grep
 ---
 
 # Index codebase

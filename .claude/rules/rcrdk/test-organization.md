@@ -1,7 +1,7 @@
 ---
 paths:
-  - '**/*.spec.ts'
-  - '**/*.spec.tsx'
+  - '**/*.spec.{ts,tsx,js,jsx,mjs}'
+  - '**/*.test.{ts,tsx,js,jsx,mjs}'
 ---
 
 # Test organization
@@ -12,8 +12,8 @@ Use `it.each`. When a row is not clear by itself, put a label in the first colum
 
 ```typescript
 it.each([
-  ['both in millions', { min: 1_000_000, max: 4_000_000 }, '1-4mi'],
-  ['equal values', { min: 800_000, max: 800_000 }, '800k'],
+  ['different values', { min: 10, max: 40 }, '$10-$40'],
+  ['equal values', { min: 10, max: 10 }, '$10'],
 ] as const)('should format the range: %s', (_label, price, expected) => {
   expect(formatPriceRange(price)).toBe(expected)
 })

@@ -46,7 +46,7 @@
 
 - **Staging**: [URL or "not available"]
 - **Production, read-only**: [sample request or "no access"]
-- **Test scenarios**: [such as empty inbox, 55 approved items]
+- **Test scenarios**: [such as a new account, or a list with more than one page]
 - **Logs and metrics**: [where to look]
 - **Claude must not access**: [VPN, credentials, real personal data]
 

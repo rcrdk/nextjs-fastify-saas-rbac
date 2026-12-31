@@ -1,6 +1,6 @@
 ---
 name: rcrdk-clean-code
-description: Removes vague names, obvious comments, needless abstractions, and fake error handling without changing behavior. Use when code works but looks generated, vague, or overcomplicated.
+description: Cleans code in place by removing vague names, obvious comments, needless abstractions, and fake error handling. Use when working code looks generated, vague, or overcomplicated. To split, move, or merge code, use rcrdk-refactor-code.
 ---
 
 # Clean code
@@ -100,5 +100,5 @@ Fix these as the rules say: vague types ([typescript](../../rules/rcrdk/typescri
 
 - Never change behavior — only precision and clarity
 - Never add functionality during cleanup
-- Never refactor architecture — use `/rcrdk-refactor-code` for that
+- Never split, move, or merge functions and files — use `/rcrdk-refactor-code` for that
 - Never introduce abstractions not needed now

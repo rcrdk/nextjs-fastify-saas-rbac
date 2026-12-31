@@ -16,20 +16,9 @@ Do not commit or push without an explicit request in the current turn. Loading t
 
 Use `gh` for everything on GitHub. The core rules have the account check to run before changing anything.
 
-## Fundamental rule: after “shipping to the repo” (push)
+## After a push
 
-When the user **asks** to send code to the remote (push, publish, upload to GitHub, etc.), **after all git processing** (commit, push, upstream adjust), the **required** reply includes:
-
-1. **Block for the relevant last commit** (what just shipped or the current HEAD of the pushed branch), in this format:
-   - Table: short hash, full hash, message, files touched (or `git show -1 --stat`).
-   - Direct link: `https://github.com/<owner>/<repo>/commit/<full-hash>` (use the real `origin` remote if host/path differs).
-
-2. **Post-processing status** — explicit output **after** the last successful command, to confirm it worked:
-   - `git status -sb` (clean working tree or what remains pending).
-   - `git log -1 --oneline` and confirmation that `main` (or the branch used) aligns with the remote, e.g. `git branch -vv` showing `[origin/main]` or equivalent.
-   - If push reports a warning (e.g. failed to write `.git/config`), fix upstream and show status again.
-
-Without that block + final status, the push delivery is **incomplete**.
+Reply with the link to the last pushed commit, built from the `origin` remote, and the output of `git status -sb`, which shows whether the branch matches the remote. If the push printed a warning, say what it was.
 
 ## Semantic commits (Conventional Commits)
 
@@ -64,6 +53,8 @@ hotfix/[critical-production-bug]
 
 ## PR template
 
+Use the project's template, such as `.github/pull_request_template.md`. Without one:
+
 ```markdown
 ## What changes
 [Concise description of what was done and why]
@@ -82,7 +73,6 @@ hotfix/[critical-production-bug]
 - [ ] Tests added/updated
 - [ ] Docs updated if needed
 - [ ] No leftover `console.log`
-- [ ] Works in staging
 
 ## Related issues
 Closes #[number]

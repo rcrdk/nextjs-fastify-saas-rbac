@@ -1,12 +1,9 @@
 ---
 paths:
   - 'docs/**'
-  - '**/*.md'
 ---
 
 # Documentation
-
-Applies to projects that keep a `docs/` folder — skip it when the project has none.
 
 These projects are **AI-driven**. Persistent docs in `docs/` carry context across sessions. Agent rules in `.claude/rules/` define coding style; docs define product and architecture knowledge.
 

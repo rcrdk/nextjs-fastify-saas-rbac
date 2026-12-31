@@ -6,7 +6,7 @@ paths:
 # File naming
 
 - Name files and folders in kebab-case: `format-date.ts`, `use-debounce.ts`, `reservation-card.tsx`.
-- Tests end in `.spec.ts` or `.spec.tsx`, never `.test.*`.
+- New tests end in `.spec.ts` or `.spec.tsx`. When the project already uses `.test`, follow it and never mix the two.
 - A component with tests gets its own folder:
 
 ```

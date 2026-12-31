@@ -4,7 +4,7 @@
 		"lint:fix": "eslint \"src/**/*.+(ts|tsx)\" --fix",
 		"format": "prettier . --write",
 		"format:check": "prettier . --check",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "next typegen && tsc --noEmit"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "19.8.0",

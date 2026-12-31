@@ -3,7 +3,7 @@ name: rcrdk-fix-broken-tests
 description: Repairs failing or outdated tests without changing production code, and flags suspected real bugs. Use when tests fail after an intended change.
 disable-model-invocation: true
 argument-hint: "[test path, or paste failing output]"
-allowed-tools: Bash, Read, Edit, Write, Glob, Grep
+allowed-tools: Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git merge-base:*), Bash(git branch --show-current), Bash(git symbolic-ref --short refs/remotes/origin/HEAD), Read, Edit, Write, Glob, Grep
 ---
 
 # Fix broken tests
