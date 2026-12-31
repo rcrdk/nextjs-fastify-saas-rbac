@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 
 import { auth } from '@/auth'
 import { setSessionToken } from '@/auth/session'
@@ -34,7 +34,7 @@ export async function updatePasswordAction(data: FormData) {
 		// The other sessions ended with the old password, this one goes on
 		await setSessionToken(token)
 
-		revalidateTag('get-profile')
+		updateTag('get-profile')
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

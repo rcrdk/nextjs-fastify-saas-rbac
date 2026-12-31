@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 import { cookies } from 'next/headers'
 import { redirect } from 'next/navigation'
 
@@ -18,7 +18,7 @@ export async function shutdownOrganizationAction() {
 		expires: new Date().getTime() + (60 * 1000) / 6, // 10s
 	})
 
-	revalidateTag('organizations')
+	updateTag('organizations')
 
 	redirect('/')
 }

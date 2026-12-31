@@ -8,7 +8,7 @@ Public boilerplate for a multi-tenant SaaS with authentication and role-based ac
 
 - **Language**: TypeScript
 - **API**: Fastify 5, Zod, Prisma 6, JWT (RS256), Nodemailer, Cloudflare R2 through the AWS SDK
-- **Web**: Next.js 15 (App Router), React 19, React Query, ky
+- **Web**: Next.js 16 (App Router), React 19, React Query, ky
 - **Database**: PostgreSQL
 - **Styling**: Tailwind CSS 3, shadcn/ui, Radix UI
 - **Permissions**: CASL, in `packages/auth`

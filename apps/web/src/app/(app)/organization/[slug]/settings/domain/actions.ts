@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 
 import { getCurrentOrganization } from '@/auth'
 import { authorizeOrganizationDomain } from '@/http/organizations/authorize-organization-domain'
@@ -34,7 +34,7 @@ export async function authorizeOrganizationDomainAction(data: FormData) {
 			shouldAttachUsersByDomain,
 		})
 
-		revalidateTag(`organizations/${currentOrganization}`)
+		updateTag(`organizations/${currentOrganization}`)
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
@@ -65,7 +65,7 @@ export async function removeOrganizationDomainAction() {
 			organizationSlug: currentOrganization!,
 		})
 
-		revalidateTag(`organizations/${currentOrganization}`)
+		updateTag(`organizations/${currentOrganization}`)
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()
