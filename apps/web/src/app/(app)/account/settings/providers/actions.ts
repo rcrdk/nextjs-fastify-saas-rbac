@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 
 import type { AccountProviders } from '@/@types/account-providers'
 import { redirectToGitHub, redirectToGoogle } from '@/auth/oauth'
@@ -13,7 +13,7 @@ export async function disconnectAction(provider: AccountProviders) {
 	try {
 		await removeAccountProvider({ provider })
 
-		updateTag('get-profile')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

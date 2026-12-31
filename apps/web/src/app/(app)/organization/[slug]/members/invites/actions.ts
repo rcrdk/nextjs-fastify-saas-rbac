@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 
 import { getCurrentOrganization } from '@/auth'
 import { createInvite } from '@/http/invites/create-invite'
@@ -18,7 +18,7 @@ export async function revokeInviteAction(inviteId: string) {
 		inviteId,
 	})
 
-	updateTag(`${currentOrganization}/invites`)
+	refresh()
 }
 
 export async function createInviteAction(data: FormData) {
@@ -44,7 +44,7 @@ export async function createInviteAction(data: FormData) {
 			role,
 		})
 
-		updateTag(`${organization}/invites`)
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

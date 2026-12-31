@@ -1,7 +1,7 @@
 'use server'
 
 import { HTTPError } from 'ky'
-import { updateTag } from 'next/cache'
+import { refresh } from 'next/cache'
 
 import { updateAvatar } from '@/http/update-avatar'
 import { errors } from '@/messages/error'
@@ -30,7 +30,7 @@ export async function updateAvatarAction(
 			formData,
 		})
 
-		updateTag('get-profile')
+		refresh()
 	} catch (error) {
 		if (error instanceof HTTPError) {
 			const { message } = await error.response.json()

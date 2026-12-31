@@ -20,11 +20,9 @@ interface GetInvitesResponse {
 }
 
 export async function getInvites({ organizationSlug }: GetInvitesRequest) {
-	const result = await API.get(`organization/${organizationSlug}/invites`, {
-		next: {
-			tags: [`${organizationSlug}/invites`],
-		},
-	}).json<GetInvitesResponse>()
+	const result = await API.get(
+		`organization/${organizationSlug}/invites`,
+	).json<GetInvitesResponse>()
 
 	return result
 }
